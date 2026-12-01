@@ -1,0 +1,5 @@
+name: "kaggle_gpu_jobs"
+title: "Kaggle GPU Jobs"
+description: "Run Python jobs on Kaggle GPUs through the custom.kaggle connector when the user has work that needs a GPU, such as model training, heavy OCR, or rendering."
+category: "Work and knowledge"
+include_in_prompt: true

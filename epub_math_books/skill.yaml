@@ -1,0 +1,24 @@
+name: epub_math_books
+title: EPUB Math Books
+description: Build EPUB editions of math textbook chapters with MathJax SVG formulas and verify them before uploading to Google Play Books.
+category: Creation
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - 884c47ca
+  - 935ec1c9
+  - 1e761ea2
+  - ~/workspace/buku-matematika/epub/epub_math_filter.py
+  - ~/workspace/buku-matematika/epub/make_epub_source.py
+  - ~/AGENTS.md
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: Every EPUB built in the next 30 days passes all five verification checks before upload and uploads to Google Play Books successfully on the first attempt, with zero MathML output and zero duplicate-id rejections.
+    window_days: 30
+  needs_review: false
+  rationale: 'Two chapters were built as EPUBs on 26 Nov 2026 with two distinct failure modes that only surfaced at the reader or the platform. Pandoc default MathML renders garbled in most EPUB readers, so the pipeline now renders every formula as inline MathJax SVG through epub_math_filter.py and tex2svg.js. Google Play Books then rejected Bab 2 twice for duplicate MathJax glyph ids pasted into one XHTML file, fixed by uniquify() in the same filter. The traps are recorded only as terse notes in AGENTS.md, and no skill covers EPUB work: skill_search for EPUB returned no matches and pdf_muse covers PDF only. Four chapters remain (Bab 3 Rasio is next), so the same pipeline and the same verify-before-upload gate will recur. The skill captures the method plus the five checks (zero <math, XHTML parses as XML, zero duplicate ids per file, Pilihan Ganda present, diagrams embedded) that would have caught both failures before upload. Rejected as separate proposals: the 44 tool failures carry no error detail and zero subagent-lane turns, so no mechanism is attributable; the deterministic handoff-suppression hypotheses are system policy out of scope; operasi_aplikasi_pengguna is still inside its 30-day measurement window until 2026-12-25; the WhatsApp cron pause follows the user''s own revocation of monitoring, already a recorded boundary.'
+  review_after: 2026-12-26T12:56:59.436704+00:00
+  reviewed_at: 2026-11-26T12:56:59.436704+00:00
+  run_id: sirun_0a2b1d6a08684753919c7132cbeb1c50

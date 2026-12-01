@@ -1,0 +1,5 @@
+name: "pdf_muse"
+title: "PDF Muse"
+description: "Membuat PDF berformat rapi dan profesional dengan gambar/grafik berkualitas tinggi dan dukungan penuh rumus matematika LaTeX (pandoc + xelatex). Gunakan setiap kali pengguna meminta membuat PDF, laporan, modul, bahan ajar, ringkasan materi, soal latihan, makalah, atau handout — terutama yang berisi rumus, persamaan, matematika, fisika, kimia, statistik, atau grafik."
+category: "Work and knowledge"
+include_in_prompt: true

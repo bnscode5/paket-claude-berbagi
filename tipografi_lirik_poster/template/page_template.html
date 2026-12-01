@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negoro Angin — Tipografi Lirik</title>
+<style>__FONTS__</style>
+<script>__GSAP__</script>
+<style>
+  :root{
+    --ink:#111111; --cream:#F2EAD8; --coral:#E8490F; --mustard:#E3A008; --blue:#2456C8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#000;
+    font-family:"Noto Sans",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;overflow:hidden;
+    background:var(--ink);transform:translate(-50%,-50%) scale(var(--s,1))}
+  /* ---------- scenes ---------- */
+  .scene{position:absolute;inset:0;overflow:hidden;opacity:0;z-index:10}
+  .base-black{background:var(--ink)}
+  .base-cream{background:var(--cream)}
+  .base-split{background:linear-gradient(to bottom,var(--cream) 0 50%,var(--ink) 50% 100%)}
+  .base-splitcoral{background:linear-gradient(to bottom,var(--coral) 0 46%,var(--ink) 46% 100%)}
+  .base-ruled{background:
+    linear-gradient(to right, rgba(0,0,0,0) 63px, rgba(232,73,15,.45) 63px, rgba(232,73,15,.45) 65px, rgba(0,0,0,0) 65px),
+    repeating-linear-gradient(to bottom, rgba(17,17,17,.16) 0 2px, rgba(0,0,0,0) 2px 48px),
+    var(--cream)}
+  .frame{position:absolute;inset:16px;border:2px solid;opacity:.25;z-index:25;pointer-events:none}
+  /* faded background word / watermark rows */
+  .bgwrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;overflow:hidden}
+  .bgword{font-family:"Anton",sans-serif;line-height:1;white-space:nowrap;text-align:center}
+  .wmrows{position:absolute;inset:-70px -220px;z-index:1;font-family:"Anton",sans-serif;
+    line-height:1.14;white-space:nowrap;transform:rotate(-4deg)}
+  .wmrows div{white-space:nowrap}
+  /* song label chip + bottom line + side labels */
+  .songchip{position:absolute;top:44px;left:36px;z-index:30;display:flex;align-items:center;gap:11px;
+    font-weight:700;font-size:20px;letter-spacing:3px}
+  .songchip .sq{width:11px;height:11px;background:var(--coral);flex:none}
+  .bottomline{position:absolute;left:0;bottom:52px;width:100%;z-index:30;display:flex;
+    align-items:center;justify-content:center;gap:15px;
+    font-weight:700;font-size:23px;letter-spacing:4px;white-space:nowrap}
+  .bottomline .bsq{width:8px;height:8px;flex:none}
+  .lab{position:absolute;z-index:30;font-weight:700;font-size:23px;letter-spacing:1.5px;
+    padding:8px 15px;white-space:nowrap;line-height:1}
+  .labL{left:16px}.labR{right:16px}
+  .pill-ink{background:var(--ink);color:var(--cream)}
+  .pill-cream{background:var(--cream);color:var(--ink)}
+  /* keyword centre wrappers */
+  .centerwrap{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;z-index:3;text-align:center}
+  .anton{font-family:"Anton",sans-serif;line-height:1;white-space:nowrap}
+  /* card (scene 1) */
+  .card{position:absolute;left:50%;top:50%;width:620px;height:470px;margin:-235px 0 0 -310px;
+    background:var(--cream);z-index:2;display:flex;align-items:center;justify-content:center}
+  .hnd{position:absolute;width:14px;height:14px;background:var(--coral);z-index:4}
+  /* tilted cards (scene 4) */
+  .cardB{position:absolute;left:50%;top:50%;width:560px;height:400px;margin:-205px 0 0 -305px;
+    background:var(--mustard);transform:rotate(-5deg);z-index:2}
+  .cardA{position:absolute;left:50%;top:50%;width:540px;height:370px;margin:-172px 0 0 -252px;
+    background:var(--cream);transform:rotate(3deg);z-index:3;display:flex;align-items:center;justify-content:center}
+  /* split-colour word */
+  .splitword{position:absolute;left:0;width:100%;text-align:center;z-index:3;
+    font-family:"Anton",sans-serif;line-height:1;white-space:nowrap}
+  .splitword .sw{display:block}
+  .splitword .bot{position:absolute;left:0;top:0;width:100%}
+  /* outline word */
+  .outlinewrap{position:relative;display:inline-block}
+  .outlinewrap .back{position:absolute;left:9px;top:9px;z-index:1}
+  .outlinewrap .front{position:relative;z-index:2;color:transparent}
+  /* black band (scene 6) */
+  .band{position:absolute;left:0;top:50%;width:100%;height:330px;margin-top:-165px;
+    background:var(--ink);z-index:2;display:flex;align-items:center;justify-content:center}
+  /* stars (scene 7) */
+  .star{position:absolute;background:var(--mustard);z-index:2;
+    clip-path:polygon(50% 0%,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0% 50%,38% 38%)}
+  /* aperture circles */
+  .apert{position:absolute;left:50%;border:3px solid rgba(242,234,216,.85);border-radius:50%;z-index:2}
+  .apertThin{border-width:2px;opacity:.3}
+  /* echo ghost (scene 5) */
+  .echo{margin-top:42px;font-family:"Anton",sans-serif;letter-spacing:6px;color:transparent}
+  audio{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="scenes"></div>
+  <audio id="song" src="song_trim.wav" preload="auto"></audio>
+</div>
+
+<script>
+const CFG = __CONFIG__;
+const EXPORT = location.search.includes('export');
+const TOTAL = CFG.total;
+const INK = '#111111', CREAM = '#F2EAD8', CORAL = '#E8490F', MUSTARD = '#E3A008', BLUE = '#2456C8';
+const SONG_LABEL = 'NEGORO ANGIN · DENNY CAKNAN';
+
+/* per-kind chrome (chip / bottom / frame colours, label pills + heights) */
+const CHROME = {
+  card:     {chip:CREAM, bottom:CREAM, frame:CREAM, labL:'pill-ink',   labR:'pill-ink',   ly:[39,61]},
+  split:    {chip:INK,   bottom:CREAM, frame:null,   labL:'pill-ink',   labR:'pill-cream', ly:[40,60]},
+  outline:  {chip:CREAM, bottom:CREAM, frame:CREAM,  labL:'pill-cream', labR:'pill-cream', ly:[40,60]},
+  cards2:   {chip:CREAM, bottom:CREAM, frame:CREAM,  labL:'pill-cream', labR:'pill-cream', ly:[40,60]},
+  band:     {chip:INK,   bottom:INK,   frame:INK,    labL:'pill-cream', labR:'pill-cream', ly:[40,60]},
+  stack:    {chip:INK,   bottom:INK,   frame:INK,    labL:'pill-ink',   labR:'pill-ink',   ly:[29,71]},
+  aperture: {chip:CREAM, bottom:CREAM, frame:CREAM,  labL:'pill-cream', labR:'pill-cream', ly:[35,65]},
+  final:    {chip:CREAM, bottom:CREAM, frame:null,   labL:'pill-ink',   labR:'pill-cream', ly:[29,56]}
+};
+const ACCENT = {1:CORAL, 2:BLUE, 3:CORAL, 4:MUSTARD, 5:CORAL, 6:MUSTARD, 7:BLUE, 8:MUSTARD, 9:CORAL};
+const BASECLS = {card:'base-black', split:'base-split', outline:'base-black', cards2:'base-black',
+                 band:'base-ruled', stack:'base-cream', aperture:'base-black', final:'base-splitcoral'};
+
+const scenesRoot = document.getElementById('scenes');
+function el(tag, cls, text){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(text != null) e.textContent = text;
+  return e;
+}
+function handles(parent){
+  [[-7,-7],['auto',-7],[-7,'auto'],['auto','auto']].forEach(function(p, i){
+    const h = el('div', 'hnd');
+    if(i === 0){ h.style.left = '-7px'; h.style.top = '-7px'; }
+    if(i === 1){ h.style.right = '-7px'; h.style.top = '-7px'; }
+    if(i === 2){ h.style.left = '-7px'; h.style.bottom = '-7px'; }
+    if(i === 3){ h.style.right = '-7px'; h.style.bottom = '-7px'; }
+    parent.appendChild(h);
+  });
+}
+
+CFG.lines.forEach(function(L){
+  const ch = CHROME[L.kind];
+  const sc = el('div', 'scene ' + BASECLS[L.kind]); sc.id = 'sc' + L.n;
+  const d = {root: sc};
+
+  /* ----- background layer ----- */
+  if(L.bgMode === 'rows'){
+    const wm = el('div', 'wmrows');
+    const rowTxt = (L.bgWord + ' ').repeat(4).trim();
+    for(let i = 0; i < 13; i++) wm.appendChild(el('div', null, rowTxt));
+    wm.style.fontSize = (L.n === 1 ? 96 : L.n === 4 ? 84 : 88) + 'px';
+    wm.style.color = (L.kind === 'band') ? INK : CREAM;
+    wm.style.opacity = (L.kind === 'band') ? .05 : .055;
+    sc.appendChild(wm); d.wm = wm;
+  } else {
+    const wrap = el('div', 'bgwrap');
+    const bw = el('div', 'bgword', L.bgWord);
+    if(L.bgMode === 'giant2'){
+      bw.innerHTML = '';
+      L.bgWord.split(' ').forEach(function(w){ bw.appendChild(el('div', null, w)); });
+      bw.style.fontSize = '180px'; bw.style.color = INK; bw.style.opacity = .055;
+    } else if(L.n === 2){ bw.style.fontSize = '190px'; bw.style.color = BLUE; bw.style.opacity = .13; }
+    else if(L.n === 3){ bw.style.fontSize = '250px'; bw.style.color = CREAM; bw.style.opacity = .07; }
+    else if(L.n === 5){ bw.style.fontSize = '250px'; bw.style.color = CREAM; bw.style.opacity = .05; }
+    else if(L.n === 8){ bw.style.fontSize = '300px'; bw.style.color = CREAM; bw.style.opacity = .08; }
+    else if(L.n === 9){ bw.style.fontSize = '260px'; bw.style.color = CREAM; bw.style.opacity = .07; }
+    wrap.appendChild(bw); sc.appendChild(wrap); d.bgInner = bw;
+  }
+
+  /* ----- keyword centrepiece ----- */
+  if(L.kind === 'card'){
+    const card = el('div', 'card');
+    handles(card);
+    const kw = el('span', 'anton', L.kw);
+    kw.style.fontSize = L.kwSize + 'px'; kw.style.color = INK;
+    card.appendChild(kw); sc.appendChild(card);
+    d.card = card; d.kw = kw;
+  } else if(L.kind === 'split' || L.kind === 'final'){
+    const splitY = (L.kind === 'split') ? 640 : Math.round(1280 * .46);
+    const sw = el('div', 'splitword');
+    sw.style.top = (splitY - L.kwSize / 2) + 'px';
+    sw.style.fontSize = L.kwSize + 'px';
+    const top = el('span', 'sw', L.kw);
+    top.style.color = INK; top.style.clipPath = 'inset(0 0 50% 0)';
+    const bot = el('span', 'sw bot', L.kw);
+    bot.style.color = CREAM; bot.style.clipPath = 'inset(50% 0 0 0)';
+    sw.appendChild(top); sw.appendChild(bot); sc.appendChild(sw);
+    d.splitword = sw;
+    if(L.kind === 'final'){
+      /* SAYANG double layer inside aperture circle, lower centre */
+      const wrap = el('div');
+      wrap.style.cssText = 'position:absolute;left:50%;top:74%;width:440px;height:440px;margin:-220px 0 0 -220px;z-index:3';
+      const circ = el('div', 'apert');
+      circ.style.cssText = 'left:0;top:0;width:440px;height:440px;margin:0';
+      wrap.appendChild(circ);
+      const rel = el('div');
+      rel.style.cssText = 'position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)';
+      const back = el('span', 'anton', 'SAYANG');
+      back.style.cssText = 'position:absolute;left:6px;top:6px;font-size:100px;color:transparent;-webkit-text-stroke:2.5px ' + CORAL;
+      const front = el('span', 'anton', 'SAYANG');
+      front.style.cssText = 'position:relative;font-size:100px;color:' + CREAM;
+      rel.appendChild(back); rel.appendChild(front); wrap.appendChild(rel);
+      sc.appendChild(wrap);
+      d.sayWrap = wrap; d.sayFront = front;
+    }
+  } else if(L.kind === 'outline'){
+    const cw = el('div', 'centerwrap');
+    const ow = el('div', 'outlinewrap');
+    const back = el('span', 'anton back', L.kw);
+    back.style.fontSize = L.kwSize + 'px'; back.style.color = CORAL;
+    if(L.dim) back.style.opacity = .5;
+    const front = el('span', 'anton front', L.kw);
+    front.style.fontSize = L.kwSize + 'px';
+    front.style.webkitTextStroke = '3.5px ' + (L.dim ? 'rgba(242,234,216,.8)' : CREAM);
+    ow.appendChild(back); ow.appendChild(front); cw.appendChild(ow);
+    if(L.echo){
+      const ec = el('div', 'echo', L.echo.text);
+      ec.style.fontSize = '46px';
+      ec.style.webkitTextStroke = '1.5px rgba(242,234,216,.6)';
+      cw.appendChild(ec); d.echo = ec;
+    }
+    sc.appendChild(cw);
+    d.owrap = ow;
+    if(L.dim) ow.style.opacity = .88;
+  } else if(L.kind === 'cards2'){
+    const cB = el('div', 'cardB'); sc.appendChild(cB);
+    const cA = el('div', 'cardA'); handles(cA);
+    const kw = el('span', 'anton', L.kw);
+    kw.style.fontSize = L.kwSize + 'px'; kw.style.color = INK;
+    cA.appendChild(kw); sc.appendChild(cA);
+    d.cardB = cB; d.cardA = cA; d.kw = kw;
+  } else if(L.kind === 'band'){
+    const band = el('div', 'band');
+    const kw = el('span', 'anton', L.kw);
+    kw.style.fontSize = L.kwSize + 'px'; kw.style.color = MUSTARD;
+    band.appendChild(kw); sc.appendChild(band);
+    d.band = band; d.kw = kw;
+  } else if(L.kind === 'stack'){
+    [[120,235,34],[545,180,24],[610,420,40],[66,760,26],[520,830,30],[150,940,22]].forEach(function(s){
+      const st = el('div', 'star');
+      st.style.left = s[0] + 'px'; st.style.top = s[1] + 'px';
+      st.style.width = s[2] + 'px'; st.style.height = s[2] + 'px';
+      sc.appendChild(st);
+    });
+    d.stars = sc.querySelectorAll('.star');
+    const cw = el('div', 'centerwrap');
+    const wrap = el('div'); wrap.style.textAlign = 'center';
+    const w1 = el('div', 'anton', L.kw);
+    w1.style.fontSize = L.kwSize + 'px'; w1.style.color = INK;
+    const w2 = el('div', 'anton', L.kw2);
+    w2.style.fontSize = L.kwSize + 'px'; w2.style.color = BLUE;
+    const sm = el('div', null, L.small);
+    sm.style.cssText = 'margin-top:28px;font-weight:700;font-size:44px;letter-spacing:4px;color:' + INK;
+    wrap.appendChild(w1); wrap.appendChild(w2); wrap.appendChild(sm);
+    cw.appendChild(wrap); sc.appendChild(cw);
+    d.wrap = wrap; d.kw = w1; d.kw2 = w2; d.small = sm;
+  } else if(L.kind === 'aperture'){
+    const a1 = el('div', 'apert');
+    a1.style.cssText = 'width:600px;height:600px;top:47%;margin:-300px 0 0 -300px';
+    const a2 = el('div', 'apert apertThin');
+    a2.style.cssText = 'width:664px;height:664px;top:47%;margin:-332px 0 0 -332px';
+    sc.appendChild(a1); sc.appendChild(a2);
+    const cw = el('div', 'centerwrap'); cw.style.top = '-7%';
+    const kw = el('span', 'anton', L.kw);
+    kw.style.fontSize = L.kwSize + 'px'; kw.style.color = MUSTARD;
+    cw.appendChild(kw); sc.appendChild(cw);
+    d.apert = a1; d.kw = kw;
+  }
+
+  /* ----- frame / labels / chip / bottom ----- */
+  if(ch.frame){
+    const fr = el('div', 'frame'); fr.style.borderColor = ch.frame;
+    sc.appendChild(fr);
+  }
+  const ly = (L.kind === 'outline' && L.dim) ? [40, 63] : ch.ly;
+  const labL = el('div', 'lab labL ' + ch.labL, L.labelL);
+  labL.style.top = ly[0] + '%';
+  const labR = el('div', 'lab labR ' + ch.labR, L.labelR);
+  labR.style.top = ly[1] + '%';
+  sc.appendChild(labL); sc.appendChild(labR);
+  d.labL = labL; d.labR = labR;
+
+  const chip = el('div', 'songchip');
+  chip.style.color = ch.chip;
+  const chipSq = el('span', 'sq');
+  if(L.kind === 'final') chipSq.style.background = INK; /* coral square would vanish on the coral top half */
+  chip.appendChild(chipSq);
+  chip.appendChild(el('span', null, SONG_LABEL));
+  sc.appendChild(chip); d.chip = chip;
+
+  const bot = el('div', 'bottomline');
+  bot.style.color = ch.bottom;
+  const s1 = el('span', 'bsq'); s1.style.background = ACCENT[L.n];
+  const s2 = el('span', 'bsq'); s2.style.background = ACCENT[L.n];
+  bot.appendChild(s1); bot.appendChild(el('span', null, L.bottom)); bot.appendChild(s2);
+  sc.appendChild(bot); d.bottom = bot;
+
+  L.dom = d;
+  scenesRoot.appendChild(sc);
+});
+
+/* ---------------- master timeline ---------------- */
+const tl = gsap.timeline({paused:true, defaults:{ease:'power2.out'}});
+tl.to({}, {duration:TOTAL}, 0);
+
+function slam(target, t, fromScale){
+  tl.fromTo(target, {opacity:0, scale:fromScale || 2.1, transformOrigin:'50% 55%'},
+    {opacity:1, scale:1, duration:.30, ease:'power4.in'}, t);
+  tl.to(target, {scale:1.045, duration:.10, yoyo:true, repeat:1, ease:'power1.out'}, t + .30);
+}
+
+CFG.lines.forEach(function(L, idx){
+  const d = L.dom, dur = L.end - L.start;
+  gsap.set(d.root, {opacity:0});
+  tl.set(d.root, {opacity:1}, L.start);
+  if(idx < CFG.lines.length - 1) tl.set(d.root, {opacity:0}, L.end);
+
+  if(d.bgInner) tl.fromTo(d.bgInner, {x:-26}, {x:26, duration:dur, ease:'none'}, L.start);
+  if(d.wm) tl.fromTo(d.wm, {x:-46}, {x:0, duration:dur, ease:'none'}, L.start);
+
+  tl.fromTo([d.chip, d.bottom], {opacity:0}, {opacity:1, duration:.3, ease:'power1.out'}, L.start + .08);
+  tl.fromTo(d.labL, {opacity:0, x:-36}, {opacity:1, x:0, duration:.34, ease:'power3.out'}, L.labelLT);
+  tl.fromTo(d.labR, {opacity:0, x:36}, {opacity:1, x:0, duration:.34, ease:'power3.out'}, L.labelRT);
+
+  if(L.kind === 'card'){
+    tl.fromTo(d.card, {y:80, opacity:0, rotation:-2.5},
+      {y:0, opacity:1, rotation:0, duration:.5, ease:'power3.out'}, L.start + .03);
+    slam(d.kw, L.kwT, 2.1);
+  } else if(L.kind === 'split'){
+    slam(d.splitword, L.kwT, 2.0);
+  } else if(L.kind === 'outline'){
+    slam(d.owrap, L.kwT, 2.1);
+    if(d.echo) tl.fromTo(d.echo, {opacity:0, y:12}, {opacity:.55, y:0, duration:.55, ease:'power2.out'}, L.echo.t);
+  } else if(L.kind === 'cards2'){
+    tl.fromTo(d.cardB, {x:-110, opacity:0}, {x:0, opacity:1, duration:.34, ease:'power3.out'}, L.start + .02);
+    tl.fromTo(d.cardA, {x:110, opacity:0}, {x:0, opacity:1, duration:.34, ease:'power3.out'}, L.start + .12);
+    slam(d.kw, L.kwT, 1.9);
+  } else if(L.kind === 'band'){
+    tl.fromTo(d.band, {scaleX:0}, {scaleX:1, duration:.42, ease:'power3.inOut', transformOrigin:'0% 50%'}, L.start);
+    tl.fromTo(d.kw, {x:-64, opacity:0}, {x:0, opacity:1, duration:.5, ease:'power3.out'}, L.kwT);
+  } else if(L.kind === 'stack'){
+    slam(d.kw, L.kwT, 1.85);
+    slam(d.kw2, L.kw2T, 1.85);
+    tl.fromTo(d.small, {opacity:0, x:-56},
+      {opacity:1, x:24, duration:Math.max(.3, L.end - L.smallT - .05), ease:'power1.out'}, L.smallT);
+    tl.to(d.wrap, {y:-48, duration:dur, ease:'power1.inOut'}, L.start);
+    d.stars.forEach(function(s, i){
+      tl.fromTo(s, {scale:0, opacity:0}, {scale:1, opacity:1, duration:.3, ease:'back.out(2)'}, L.start + .35 + i * .22);
+      tl.to(s, {y:-16, duration:1.1, yoyo:true, repeat:1, ease:'sine.inOut'}, L.start + .7 + i * .22);
+    });
+  } else if(L.kind === 'aperture'){
+    tl.fromTo(d.apert, {scale:.8, opacity:0}, {scale:1, opacity:1, duration:.55, ease:'power2.out'}, L.start + .05);
+    tl.fromTo(d.kw, {y:120, opacity:0}, {y:0, opacity:1, duration:.7, ease:'power3.out'}, L.kwT);
+  } else if(L.kind === 'final'){
+    slam(d.splitword, L.kwT, 2.2);
+    tl.fromTo(d.sayWrap, {scale:.65, opacity:0},
+      {scale:1, opacity:1, duration:.6, ease:'back.out(1.6)'}, L.sayangT - .1);
+    tl.to(d.sayWrap, {scale:1.02, duration:.8, yoyo:true, repeat:1, ease:'sine.inOut'}, L.sayangT + .55);
+  }
+});
+
+/* ---------------- fit / playback / export ---------------- */
+function fit(){
+  const s = Math.min(window.innerWidth/720, window.innerHeight/1280);
+  document.getElementById('stage').style.setProperty('--s', s);
+}
+window.addEventListener('resize', fit); fit();
+
+const song = document.getElementById('song');
+let started = false;
+function startAll(){
+  if(started) return; started = true;
+  song.currentTime = 0;
+  song.play().catch(function(){});
+  tl.play(0);
+}
+gsap.ticker.add(function(){
+  if(EXPORT || !started) return;
+  if(tl.time() >= TOTAL - 0.03){ song.pause(); tl.pause(TOTAL); started = false; }
+});
+window.__seek = function(t){ tl.pause(t, false); };
+if(EXPORT){
+  window.__ready = false;
+  document.fonts.ready.then(function(){ window.__ready = true; });
+} else {
+  window.addEventListener('load', startAll);
+  window.addEventListener('pointerdown', startAll);
+}
+</script>
+</body>
+</html>

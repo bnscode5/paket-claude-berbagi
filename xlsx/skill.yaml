@@ -1,0 +1,5 @@
+name: "xlsx"
+title: "Xlsx — Spreadsheets (Anthropic)"
+description: "Open, read, edit, fix and create spreadsheets (.xlsx/.xlsm/.csv/.tsv): formulas, formatting, charts, cleaning messy tabular data, format conversion. Official Anthropic document skill, installed 27 Nov 2026 from anthropics/skills."
+category: "Documents and office"
+include_in_prompt: true

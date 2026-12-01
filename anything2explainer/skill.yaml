@@ -1,0 +1,5 @@
+name: "anything2explainer"
+title: "Anything2Explainer"
+description: "Turn any topic into a narrated motion-graphics explainer video with Remotion: every frame drawn in code, with TTS voiceover, subtitles and a chapter progress bar. Use for educational/explainer videos for the user's teaching, in Indonesian (see the local notes appended to SKILL.md)."
+category: "Media and creation"
+include_in_prompt: true

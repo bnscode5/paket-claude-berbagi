@@ -1,0 +1,5 @@
+name: "pdf"
+title: "PDF — PDF Files (Anthropic)"
+description: "Read/extract text and tables from PDFs, merge/split/rotate pages, watermarks, create PDFs, fill PDF forms, encrypt/decrypt, extract images, OCR scanned PDFs. Official Anthropic document skill, installed 27 Nov 2026 from anthropics/skills."
+category: "Documents and office"
+include_in_prompt: true

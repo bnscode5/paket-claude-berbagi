@@ -1,0 +1,5 @@
+name: "pptx"
+title: "Pptx — Presentations (Anthropic)"
+description: "Create, read, edit and combine PowerPoint .pptx/.potx decks: templates, layouts, speaker notes, comments, text extraction. Official Anthropic document skill, installed 27 Nov 2026 from anthropics/skills."
+category: "Documents and office"
+include_in_prompt: true

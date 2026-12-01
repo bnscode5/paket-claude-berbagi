@@ -1,0 +1,5 @@
+name: "skill-creator"
+title: "Skill Creator (Anthropic)"
+description: "Create new skills, modify and improve existing skills, and measure skill performance (evals, benchmarks, description optimization). Official Anthropic skill, installed 27 Nov 2026 from anthropics/skills. Use to build the user a local Indonesian Kurikulum Merdeka skill pack. Note: its eval scripts assume a Claude Code CLI environment; the creation workflow itself is portable."
+category: "Meta and automation"
+include_in_prompt: true

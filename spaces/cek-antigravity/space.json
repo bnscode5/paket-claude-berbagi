@@ -1,0 +1,16 @@
+{
+  "entry": "client/dist/index.html",
+  "managedCronJobs": ["cek-antigravity-3jam"],
+  "name": "Cek Antigravity",
+  "platformVersion": 31,
+  "runtime": "typescript",
+  "slug": "cek-antigravity",
+  "targets": [
+    "mobile",
+    "desktop",
+    "widget"
+  ],
+  "widgets": [
+    { "id": "default", "name": "Kuota Antigravity", "refreshMinutes": 30 }
+  ]
+}

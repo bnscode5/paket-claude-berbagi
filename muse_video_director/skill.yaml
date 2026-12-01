@@ -1,0 +1,5 @@
+name: "muse_video_director"
+title: "Muse Video Director"
+description: "Membuat video animasi pendek dari kode (matematika, penjelasan konsep, stickman motivasi, motion graphics) dengan alur bertahap dan persetujuan sebelum render. Gunakan setiap kali pengguna meminta video animasi atau penjelasan visual."
+category: "Work and knowledge"
+include_in_prompt: true

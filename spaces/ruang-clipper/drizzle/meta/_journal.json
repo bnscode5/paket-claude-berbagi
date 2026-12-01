@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1795917859104,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795917859104,
+      "tag": "0002_clip_jobs_settings_activity_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795918399392,
+      "tag": "0003_add_auto_analyses_and_clip_suggestions",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #fbf4e4;
+  --surface: #fffdf7;
+  --surface-alt: #f6ecd7;
+  --text: #2b2118;
+  --dim: #7a6a55;
+  --border: #eadfc8;
+  --accent: #e8501e;
+  --accent-ink: #ffffff;
+  --blue: #3e9bd8;
+  --amber: #f2a93b;
+  --green: #3d9970;
+  --red: #c93a22;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #221a12;
+    --surface: #2e2417;
+    --surface-alt: #3a2d1d;
+    --text: #f6edda;
+    --dim: #bfae8f;
+    --border: #4d3d27;
+    --accent: #ff7a45;
+    --accent-ink: #2b1503;
+    --blue: #6cbcec;
+    --amber: #f5bc58;
+    --green: #5cb98f;
+    --red: #ef7d63;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--dim) 16%, transparent) 1.1px,
+    transparent 1.1px
+  );
+  background-size: 22px 22px;
+}
+
+.font-display {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}

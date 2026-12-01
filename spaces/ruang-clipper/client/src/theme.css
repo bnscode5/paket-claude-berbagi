@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Archivo", ui-sans-system, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #faf3e7;
+  --surface: #ffffff;
+  --surface-alt: #f2ecdf;
+  --text: #1a1512;
+  --dim: #857c6b;
+  --border: #e6dcc8;
+  --accent: #e4572e;
+  --accent-strong: #bc3f1d;
+  --accent-soft: #fbe9df;
+  --accent-2: #4ea8de;
+  --accent-2-strong: #1d6fa5;
+  --accent-2-soft: #e4f1fa;
+  --warn: #b97a08;
+  --success: #1e7d55;
+  --danger: #bc3232;
+  --radius: 20px;
+  --shadow: 0 1px 2px rgba(59, 45, 20, 0.05), 0 16px 40px -20px rgba(59, 45, 20, 0.28);
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171310;
+    --surface: #241d16;
+    --surface-alt: #2e251a;
+    --text: #f5efe3;
+    --dim: #a79b87;
+    --border: #3d3222;
+    --accent: #ee6c45;
+    --accent-strong: #f08a5d;
+    --accent-soft: rgba(228, 87, 46, 0.2);
+    --accent-2: #6cb6e8;
+    --accent-2-strong: #9fd2f4;
+    --accent-2-soft: rgba(78, 168, 222, 0.2);
+    --warn: #f5a524;
+    --success: #3fb68b;
+    --danger: #f26d6d;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+/* Halftone dot pattern over the warm cream page background, like
+   editorial paper. Uses the text color at low opacity so it works in
+   both color schemes. */
+.dot-bg {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--text) 7%, transparent) 1px,
+    transparent 1.3px
+  );
+  background-size: 22px 22px;
+}
+
+/* Indeterminate progress bar for a job that is running (the room has
+   no percentage signal, so the bar slides instead of filling). */
+@keyframes progress-slide {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+.progress-bar-indeterminate {
+  animation: progress-slide 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-bar-indeterminate {
+    animation: none;
+  }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+}

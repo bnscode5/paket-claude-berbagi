@@ -1,0 +1,28 @@
+{
+  "canvas": {
+    "w": 1024,
+    "h": 1024
+  },
+  "mouth": {
+    "x": 486,
+    "y": 456,
+    "spriteW": 172,
+    "spriteH": 124
+  },
+  "eyes": {
+    "left": {
+      "cx": 404,
+      "cy": 326,
+      "rx": 58,
+      "ry": 36
+    },
+    "right": {
+      "cx": 584,
+      "cy": 330,
+      "rx": 58,
+      "ry": 36
+    },
+    "eyelidColor": "#FBCDA6",
+    "lashColor": "#2A1816"
+  }
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kenapa Tutup Got Selalu Lingkaran — Flat 2D</title>
+<style>__FONTS__</style>
+<script>__GSAP__</script>
+<style>
+  :root{
+    --ink:#26303B; --paper:#FBF3DF; --amber:#FFC400;
+    --rust:#E4572E; --teal:#2A9D8F; --red:#E63946; --green:#38B000;
+    --metal:#77808A; --metal-d:#4A5058; --metal-l:#98A2AB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#7FB8D8;
+    font-family:"Bricolage Grotesque",sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;overflow:hidden;
+    background:#9ED7F2;transform:translate(-50%,-50%) scale(var(--s,1))}
+  .scene{position:absolute;inset:0;opacity:0}
+  .scene svg{display:block}
+  /* ---------- end card (S5) ---------- */
+  #endcard{position:absolute;left:50%;top:252px;width:580px;transform:translateX(-50%);
+    background:#FFFDF6;border:4px solid var(--ink);border-radius:26px;
+    box-shadow:12px 14px 0 rgba(38,48,59,.16);padding:38px 30px 42px;text-align:center;opacity:0}
+  #ecL1{font-size:64px;font-weight:800;color:var(--rust);letter-spacing:.01em;line-height:1.05}
+  #ecL2{font-size:47px;font-weight:800;line-height:1.18;margin-top:12px}
+  #ecL3{font-size:47px;font-weight:800;line-height:1.18;position:relative;display:inline-block;padding:0 14px}
+  #ecL3 .hlp{position:absolute;inset:3px -2px;background:var(--amber);border-radius:10px;z-index:0;
+    transform:scaleX(0);transform-origin:0 50%}
+  #ecL3 .hlw{position:relative;z-index:1}
+  /* ---------- captions (reference style: full sentence, keywords amber) ---------- */
+  #capbar{position:absolute;left:0;bottom:52px;width:720px;display:flex;justify-content:center;z-index:60}
+  #caplabel{background:rgba(22,27,35,.88);color:#FFFDF6;border-radius:16px;
+    padding:15px 26px;max-width:656px;
+    font-size:35px;font-weight:600;line-height:1.3;text-align:center;opacity:0}
+  #caplabel .kw{color:var(--amber);font-weight:800}
+  audio{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- shared street background definition -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <g id="streetBg">
+        <rect x="0" y="0" width="720" height="870" fill="#9ED7F2"/>
+        <circle cx="612" cy="128" r="44" fill="#FFD93B"/>
+        <g fill="#FFFFFF">
+          <ellipse cx="150" cy="150" rx="70" ry="26"/><ellipse cx="200" cy="136" rx="50" ry="21"/><ellipse cx="104" cy="140" rx="44" ry="18"/>
+          <ellipse cx="428" cy="82" rx="52" ry="19"/><ellipse cx="466" cy="72" rx="36" ry="15"/>
+        </g>
+        <!-- buildings -->
+        <g stroke="#26303B" stroke-width="3">
+          <rect x="-10" y="600" width="150" height="270" fill="#F2B880"/>
+          <rect x="150" y="660" width="120" height="210" fill="#7FB5A8"/>
+          <rect x="285" y="570" width="170" height="300" fill="#E8836B"/>
+          <rect x="470" y="640" width="110" height="230" fill="#EFC65C"/>
+          <rect x="595" y="590" width="140" height="280" fill="#7FB5A8"/>
+        </g>
+        <g fill="#26303B">
+          <polygon points="-16,602 146,602 65,542" fill="#C96F4A"/>
+          <polygon points="278,572 462,572 370,506" fill="#B5502F"/>
+          <rect x="142" y="644" width="136" height="16" fill="#5B8E7D"/>
+          <rect x="462" y="624" width="126" height="16" fill="#C9A227"/>
+          <rect x="588" y="574" width="154" height="16" fill="#5B8E7D"/>
+        </g>
+        <g fill="#FFFDF6">
+          <rect x="18" y="640" width="34" height="34"/><rect x="88" y="640" width="34" height="34"/>
+          <rect x="18" y="712" width="34" height="34"/><rect x="88" y="712" width="34" height="34"/>
+          <rect x="172" y="692" width="30" height="30"/><rect x="218" y="692" width="30" height="30"/>
+          <rect x="172" y="756" width="30" height="30"/><rect x="218" y="756" width="30" height="30"/>
+          <rect x="312" y="606" width="34" height="34"/><rect x="382" y="606" width="34" height="34"/>
+          <rect x="312" y="676" width="34" height="34"/><rect x="382" y="676" width="34" height="34"/>
+          <rect x="312" y="746" width="34" height="34"/><rect x="382" y="746" width="34" height="34"/>
+          <rect x="492" y="672" width="30" height="30"/><rect x="536" y="672" width="30" height="30"/>
+          <rect x="492" y="736" width="30" height="30"/><rect x="536" y="736" width="30" height="30"/>
+          <rect x="618" y="622" width="32" height="32"/><rect x="676" y="622" width="32" height="32"/>
+          <rect x="618" y="690" width="32" height="32"/><rect x="676" y="690" width="32" height="32"/>
+          <rect x="618" y="758" width="32" height="32"/><rect x="676" y="758" width="32" height="32"/>
+        </g>
+        <rect x="52" y="772" width="42" height="98" fill="#8A5A3B"/>
+        <!-- tree -->
+        <rect x="660" y="772" width="15" height="98" fill="#8A5A3B"/>
+        <circle cx="667" cy="734" r="40" fill="#4E9B47"/>
+        <circle cx="638" cy="754" r="27" fill="#5FAE57"/>
+        <circle cx="696" cy="754" r="25" fill="#5FAE57"/>
+        <!-- sidewalk + road -->
+        <rect x="0" y="870" width="720" height="64" fill="#DCD4C2"/>
+        <rect x="0" y="934" width="720" height="10" fill="#B9B09A"/>
+        <rect x="0" y="944" width="720" height="336" fill="#565661"/>
+        <g fill="#F6F1E7" opacity=".75">
+          <rect x="24" y="1058" width="76" height="10"/>
+          <rect x="452" y="1058" width="76" height="10"/>
+          <rect x="616" y="1058" width="76" height="10"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- ============ SCENE 1 : street hook ============ -->
+  <div class="scene" id="scene1">
+    <svg viewBox="0 0 720 1280" width="720" height="1280">
+      <use href="#streetBg"/>
+      <!-- open round manhole -->
+      <ellipse cx="295" cy="1005" rx="122" ry="35" fill="#3E3E46"/>
+      <ellipse cx="295" cy="1002" rx="101" ry="27" fill="#17171C"/>
+      <!-- leaning round cover -->
+      <g id="leanCover">
+        <ellipse cx="512" cy="974" rx="72" ry="12" fill="#000000" opacity=".16"/>
+        <g id="leanCoverDisc">
+          <circle cx="505" cy="898" r="72" fill="#77808A" stroke="#4A5058" stroke-width="10"/>
+          <circle cx="505" cy="898" r="47" fill="none" stroke="#98A2AB" stroke-width="6"/>
+          <circle cx="505" cy="866" r="8" fill="#5A636C"/>
+          <circle cx="533" cy="914" r="8" fill="#5A636C"/>
+          <circle cx="477" cy="914" r="8" fill="#5A636C"/>
+        </g>
+      </g>
+      <!-- big question mark -->
+      <text id="qMark" x="118" y="330" font-size="200" font-weight="800" fill="#E4572E"
+        text-anchor="middle" transform="rotate(-8 118 300)">?</text>
+      <!-- crossed-out triangle -->
+      <g id="triIcon" opacity="0">
+        <polygon points="478,232 428,324 528,324" fill="#F2B33D" stroke="#26303B" stroke-width="5" stroke-linejoin="round"/>
+        <g id="triX" stroke="#E63946" stroke-width="12" stroke-linecap="round">
+          <line x1="440" y1="248" x2="516" y2="314"/><line x1="516" y1="248" x2="440" y2="314"/>
+        </g>
+      </g>
+      <!-- crossed-out square -->
+      <g id="sqIcon" opacity="0">
+        <rect x="566" y="240" width="80" height="80" fill="#2A9D8F" stroke="#26303B" stroke-width="5"/>
+        <g id="sqX" stroke="#E63946" stroke-width="12" stroke-linecap="round">
+          <line x1="578" y1="252" x2="634" y2="308"/><line x1="634" y1="252" x2="578" y2="308"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ SCENE 2 : square cover falls (diagram) ============ -->
+  <div class="scene" id="scene2">
+    <svg viewBox="0 0 720 1280" width="720" height="1280">
+      <rect x="0" y="0" width="720" height="1280" fill="#FBF3DF"/>
+      <circle cx="648" cy="180" r="150" fill="#F2B33D" opacity=".14"/>
+      <circle cx="60" cy="420" r="110" fill="#2A9D8F" opacity=".10"/>
+      <!-- title chip -->
+      <g id="chip2">
+        <rect x="195" y="92" width="330" height="58" rx="29" fill="#F2B33D" stroke="#26303B" stroke-width="3.5"/>
+        <text x="360" y="132" font-size="30" font-weight="800" fill="#26303B" text-anchor="middle">TUTUP PERSEGI</text>
+      </g>
+      <!-- ground : soil + slab + pit -->
+      <g id="ground2">
+        <rect x="60" y="742" width="630" height="330" fill="#B08968"/>
+        <g fill="#9A7757"><circle cx="130" cy="820" r="7"/><circle cx="560" cy="880" r="8"/><circle cx="150" cy="980" r="6"/><circle cx="600" cy="1000" r="7"/><circle cx="330" cy="1120" r="0"/></g>
+        <rect x="240" y="716" width="240" height="356" fill="#23232B"/>
+        <rect x="240" y="716" width="14" height="356" fill="#17171D"/>
+        <rect x="466" y="716" width="14" height="356" fill="#17171D"/>
+        <rect x="60" y="716" width="630" height="26" fill="#565661"/>
+        <rect x="60" y="716" width="630" height="6" fill="#6E6E78"/>
+        <!-- pit opening (the square hole mouth, left+right of pit) -->
+        <rect x="60" y="710" width="180" height="8" fill="#3E3E46"/>
+        <rect x="480" y="710" width="210" height="8" fill="#3E3E46"/>
+      </g>
+      <!-- comparison bars (grow on slab, right side) -->
+      <g id="barSisi" opacity="0">
+        <rect x="586" y="476" width="30" height="240" fill="#2A9D8F" stroke="#26303B" stroke-width="3"/>
+        <text transform="rotate(-90 601 596)" x="601" y="596" font-size="25" font-weight="800" fill="#FFFDF6" text-anchor="middle">SISI</text>
+      </g>
+      <g id="barDiag" opacity="0">
+        <rect x="632" y="377" width="30" height="339" fill="#E4572E" stroke="#26303B" stroke-width="3"/>
+        <text transform="rotate(-90 647 546)" x="647" y="546" font-size="25" font-weight="800" fill="#FFFDF6" text-anchor="middle">DIAGONAL</text>
+      </g>
+      <!-- square cover -->
+      <g id="sqCover">
+        <rect x="240" y="356" width="240" height="240" fill="#77808A" stroke="#4A5058" stroke-width="8"/>
+        <rect x="264" y="380" width="192" height="192" fill="none" stroke="#98A2AB" stroke-width="5"/>
+        <g fill="#5A636C">
+          <circle cx="288" cy="404" r="9"/><circle cx="432" cy="404" r="9"/>
+          <circle cx="288" cy="548" r="9"/><circle cx="432" cy="548" r="9"/>
+        </g>
+        <!-- dashed diagonal across the cover -->
+        <g id="diagG" opacity="0">
+          <line x1="254" y1="370" x2="466" y2="582" stroke="#E4572E" stroke-width="7"
+            stroke-dasharray="15 11" stroke-linecap="round"/>
+          <circle cx="254" cy="370" r="9" fill="#E4572E"/>
+          <circle cx="466" cy="582" r="9" fill="#E4572E"/>
+        </g>
+      </g>
+      <!-- dust puffs -->
+      <g fill="#D8C7A8">
+        <circle id="dust1" cx="262" cy="706" r="15" opacity="0"/>
+        <circle id="dust2" cx="458" cy="706" r="18" opacity="0"/>
+        <circle id="dust3" cx="360" cy="694" r="12" opacity="0"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ SCENE 3 : round cover never falls (diagram) ============ -->
+  <div class="scene" id="scene3">
+    <svg viewBox="0 0 720 1280" width="720" height="1280">
+      <rect x="0" y="0" width="720" height="1280" fill="#FBF3DF"/>
+      <circle cx="70" cy="200" r="130" fill="#F2B33D" opacity=".14"/>
+      <circle cx="660" cy="460" r="100" fill="#2A9D8F" opacity=".10"/>
+      <!-- title chip -->
+      <g id="chip3">
+        <rect x="178" y="92" width="364" height="58" rx="29" fill="#2A9D8F" stroke="#26303B" stroke-width="3.5"/>
+        <text x="360" y="132" font-size="30" font-weight="800" fill="#FFFDF6" text-anchor="middle">TUTUP LINGKARAN</text>
+      </g>
+      <!-- ground -->
+      <g id="ground3">
+        <rect x="60" y="742" width="630" height="330" fill="#B08968"/>
+        <g fill="#9A7757"><circle cx="140" cy="840" r="7"/><circle cx="580" cy="900" r="8"/><circle cx="160" cy="990" r="6"/><circle cx="610" cy="1010" r="7"/></g>
+        <rect x="235" y="716" width="250" height="356" fill="#23232B"/>
+        <rect x="235" y="716" width="14" height="356" fill="#17171D"/>
+        <rect x="471" y="716" width="14" height="356" fill="#17171D"/>
+        <rect x="60" y="716" width="630" height="26" fill="#565661"/>
+        <rect x="60" y="716" width="630" height="6" fill="#6E6E78"/>
+        <ellipse cx="360" cy="714" rx="128" ry="13" fill="#17171D"/>
+      </g>
+      <!-- round cover -->
+      <g id="rdCover">
+        <circle cx="360" cy="480" r="128" fill="#77808A" stroke="#4A5058" stroke-width="9"/>
+        <g id="rdPattern">
+          <circle cx="360" cy="480" r="90" fill="none" stroke="#98A2AB" stroke-width="6"/>
+          <circle cx="360" cy="424" r="11" fill="#5A636C"/>
+          <circle cx="409" cy="508" r="11" fill="#5A636C"/>
+          <circle cx="311" cy="508" r="11" fill="#5A636C"/>
+          <circle cx="360" cy="480" r="13" fill="#FFC400" stroke="#4A5058" stroke-width="3"/>
+        </g>
+        <!-- rotating diameter measure -->
+        <g id="diamG" opacity="0">
+          <line x1="232" y1="480" x2="488" y2="480" stroke="#2A9D8F" stroke-width="7"/>
+          <line x1="232" y1="464" x2="232" y2="496" stroke="#2A9D8F" stroke-width="7"/>
+          <line x1="488" y1="464" x2="488" y2="496" stroke="#2A9D8F" stroke-width="7"/>
+          <circle cx="360" cy="480" r="8" fill="#2A9D8F"/>
+        </g>
+      </g>
+      <!-- green check -->
+      <g id="checkG" opacity="0">
+        <circle cx="540" cy="330" r="36" fill="#38B000" stroke="#26303B" stroke-width="4"/>
+        <path d="M522 330 L535 344 L560 316" stroke="#FFFDF6" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ SCENE 4 : rolling the cover (street) ============ -->
+  <div class="scene" id="scene4">
+    <svg viewBox="0 0 720 1280" width="720" height="1280">
+      <use href="#streetBg"/>
+      <g id="rollGroup">
+        <!-- round cover being rolled -->
+        <g id="rollSpin">
+          <circle cx="235" cy="895" r="92" fill="#77808A" stroke="#4A5058" stroke-width="10"/>
+          <circle cx="235" cy="895" r="62" fill="none" stroke="#98A2AB" stroke-width="6"/>
+          <circle cx="235" cy="855" r="10" fill="#5A636C"/>
+          <circle cx="273" cy="916" r="10" fill="#5A636C"/>
+          <circle cx="197" cy="916" r="10" fill="#5A636C"/>
+          <circle cx="235" cy="895" r="11" fill="#FFC400" stroke="#4A5058" stroke-width="3"/>
+        </g>
+        <!-- worker -->
+        <g id="workerG">
+          <g id="legL">
+            <rect x="390" y="852" width="17" height="122" rx="8" fill="#3D5A80"/>
+            <ellipse cx="396" cy="980" rx="16" ry="7" fill="#26303B"/>
+          </g>
+          <g id="legR">
+            <rect x="419" y="852" width="17" height="122" rx="8" fill="#33496B"/>
+            <ellipse cx="425" cy="980" rx="16" ry="7" fill="#26303B"/>
+          </g>
+          <rect x="382" y="760" width="64" height="100" rx="15" fill="#EE6C4D" stroke="#26303B" stroke-width="3"/>
+          <rect x="382" y="796" width="64" height="11" fill="#FFD93B"/>
+          <rect x="382" y="826" width="64" height="11" fill="#C0C6CC"/>
+          <g id="armG">
+            <rect x="318" y="772" width="74" height="16" rx="8" fill="#EE6C4D" stroke="#26303B" stroke-width="3"/>
+            <circle cx="320" cy="788" r="10" fill="#F2C297" stroke="#26303B" stroke-width="3"/>
+          </g>
+          <circle cx="414" cy="722" r="27" fill="#F2C297" stroke="#26303B" stroke-width="3.5"/>
+          <circle cx="405" cy="720" r="3.5" fill="#26303B"/>
+          <path d="M404 734 q8 6 16 1" stroke="#26303B" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M383 716 a31 31 0 0 1 62 0 z" fill="#FFC400" stroke="#26303B" stroke-width="3.5"/>
+          <rect x="379" y="713" width="70" height="10" rx="5" fill="#FFC400" stroke="#26303B" stroke-width="3"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ============ SCENE 5 : closing (street, cover closed) ============ -->
+  <div class="scene" id="scene5">
+    <svg viewBox="0 0 720 1280" width="720" height="1280">
+      <use href="#streetBg"/>
+      <!-- closed manhole -->
+      <ellipse cx="330" cy="1005" rx="120" ry="34" fill="#3E3E46"/>
+      <ellipse cx="330" cy="1002" rx="99" ry="26" fill="#77808A" stroke="#4A5058" stroke-width="5"/>
+      <ellipse cx="300" cy="1000" rx="10" ry="4" fill="#5A636C"/>
+      <ellipse cx="362" cy="1006" rx="10" ry="4" fill="#5A636C"/>
+    </svg>
+    <div id="endcard">
+      <div id="ecL1">LINGKARAN:</div>
+      <div id="ecL2">PALING SEDERHANA,</div>
+      <div id="ecL3"><span class="hlp"></span><span class="hlw">PALING AMAN</span></div>
+    </div>
+  </div>
+
+  <div id="capbar"><div id="caplabel"></div></div>
+  <audio id="vo" src="narration.wav" preload="auto"></audio>
+  <audio id="mus" src="music.wav" loop preload="auto"></audio>
+  <audio id="amb" src="ambience.wav" loop preload="auto"></audio>
+</div>
+
+<script>
+const CFG = __CONFIG__;
+const EXPORT = location.search.includes('export');
+const TOTAL = CFG.total;
+const S = CFG.sentences;   /* [{sentence,start,end,speech_dur}] */
+const B = CFG.beats;
+
+/* ---------------- master timeline ---------------- */
+const tl = gsap.timeline({paused:true, defaults:{ease:'power2.out'}});
+tl.to({}, {duration:TOTAL}, 0); /* pad to full length */
+
+/* scene visibility + gentle drift */
+const sceneIds = ['#scene1','#scene2','#scene3','#scene4','#scene5'];
+sceneIds.forEach(function(id, i){
+  const start = i === 0 ? 0 : S[i].start - 0.25;
+  const end   = i === 4 ? TOTAL : S[i+1].start - 0.25;
+  if(i === 0){ gsap.set(id, {opacity:1}); }
+  else { tl.to(id, {opacity:1, duration:.45, ease:'power1.inOut'}, start); }
+  if(i < 4){ tl.to(id, {opacity:0, duration:.45, ease:'power1.inOut'}, end); }
+  tl.fromTo(id, {scale:1.0}, {scale:1.045, duration:Math.max(1,end-start), ease:'none',
+    transformOrigin:'50% 45%'}, start);
+});
+
+/* ===== S1 · hook (0.60–7.76) ===== */
+gsap.set('#qMark', {transformOrigin:'50% 85%'});
+tl.fromTo('#qMark', {scale:.4, opacity:0}, {scale:1, opacity:1, duration:.45, ease:'back.out(2)'}, .8);
+tl.to('#qMark', {rotation:-16, duration:.55, yoyo:true, repeat:11, ease:'sine.inOut'}, 1.3);
+tl.fromTo('#leanCover', {rotation:0}, {rotation:0, duration:.1}, 0);
+tl.to('#leanCover', {scale:1.07, duration:.22, yoyo:true, repeat:1, transformOrigin:'50% 92%', ease:'power2.out'}, B.leanPulse);
+tl.fromTo('#triIcon', {opacity:0, scale:.4, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.4, ease:'back.out(2.2)'}, B.tri);
+tl.fromTo('#sqIcon', {opacity:0, scale:.4, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.4, ease:'back.out(2.2)'}, B.sq);
+
+/* ===== S2 · square falls (8.11–17.55) ===== */
+gsap.set('#sqCover', {transformOrigin:'50% 50%'});
+tl.fromTo('#chip2', {opacity:0, scale:.6, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.4, ease:'back.out(2)'}, B.s2chip);
+tl.fromTo('#sqCover', {y:-340, opacity:0}, {y:0, opacity:1, duration:.65, ease:'back.out(1.15)'}, 8.25);
+tl.to('#sqCover', {y:8, duration:1.15, yoyo:true, repeat:3, ease:'sine.inOut'}, 9.05);
+tl.to('#sqCover', {rotation:-16, duration:.65, ease:'power2.inOut'}, B.tilt);
+tl.fromTo('#diagG', {opacity:0, scale:0, transformOrigin:'0% 0%'},
+  {opacity:1, scale:1, duration:.6, ease:'power2.out'}, B.diag);
+tl.fromTo('#barSisi', {opacity:0, scaleY:0, transformOrigin:'50% 100%'},
+  {opacity:1, scaleY:1, duration:.5, ease:'power2.out'}, B.bars);
+tl.fromTo('#barDiag', {opacity:0, scaleY:0, transformOrigin:'50% 100%'},
+  {opacity:1, scaleY:1, duration:.55, ease:'power2.out'}, B.bars + .2);
+tl.to('#sqCover', {y:308, x:26, rotation:-38, duration:.75, ease:'power2.in'}, B.fall);
+['#dust1','#dust2','#dust3'].forEach(function(id, i){
+  tl.fromTo(id, {opacity:0, scale:.5, transformOrigin:'50% 50%'},
+    {opacity:.9, scale:1.9, duration:.3, ease:'power1.out'}, B.fall + .68 + i*.05);
+  tl.to(id, {opacity:0, duration:.35}, B.fall + 1.0 + i*.05);
+});
+tl.to('#scene2', {y:5, duration:.07, yoyo:true, repeat:3, ease:'none'}, B.fall + .7);
+
+/* ===== S3 · circle never falls (17.90–25.78) ===== */
+tl.fromTo('#chip3', {opacity:0, scale:.6, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.4, ease:'back.out(2)'}, B.s3chip);
+tl.fromTo('#rdCover', {opacity:0, scale:.9, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.5, ease:'back.out(1.5)'}, 18.0);
+tl.to('#rdCover', {y:7, duration:1.3, yoyo:true, repeat:5, ease:'sine.inOut'}, 18.55);
+gsap.set('#diamG', {transformOrigin:'50% 50%'});
+gsap.set('#rdPattern', {transformOrigin:'50% 50%'});
+tl.to('#diamG', {opacity:1, duration:.3}, 18.45);
+tl.to('#diamG', {rotation:45, duration:.95, ease:'power2.inOut'}, 18.6);
+tl.to('#diamG', {rotation:90, duration:.95, ease:'power2.inOut'}, 19.75);
+tl.to('#rdPattern', {rotation:35, duration:1.2, ease:'power2.inOut'}, 21.3);
+tl.to('#diamG', {rotation:135, duration:1.0, ease:'power2.inOut'}, 23.1);
+tl.to('#rdPattern', {rotation:0, duration:.9, ease:'power2.inOut'}, 23.05);
+tl.fromTo('#checkG', {opacity:0, scale:0, transformOrigin:'50% 50%'},
+  {opacity:1, scale:1, duration:.45, ease:'back.out(2.4)'}, B.check);
+
+/* ===== S4 · roll it away (26.13–32.21) ===== */
+gsap.set('#rollGroup', {x:540});
+gsap.set('#legL', {transformOrigin:'50% 4%'});
+gsap.set('#legR', {transformOrigin:'50% 4%'});
+gsap.set('#rollSpin', {transformOrigin:'50% 50%'});
+tl.to('#rollGroup', {x:-560, duration:5.6, ease:'power1.inOut'}, 26.35);
+tl.to('#rollSpin', {rotation:-610, duration:5.6, ease:'power1.inOut'}, 26.35);
+tl.to('#legL', {rotation:17, duration:.27, yoyo:true, repeat:19, ease:'sine.inOut'}, 26.35);
+tl.to('#legR', {rotation:-17, duration:.27, yoyo:true, repeat:19, ease:'sine.inOut'}, 26.62);
+tl.to('#workerG', {y:-6, duration:.27, yoyo:true, repeat:19, ease:'sine.inOut'}, 26.35);
+tl.to('#armG', {rotation:-5, duration:.54, yoyo:true, repeat:9, ease:'sine.inOut', transformOrigin:'92% 20%'}, 26.35);
+
+/* ===== S5 · closing (32.56–41.44) ===== */
+gsap.set(['#ecL2'], {opacity:0, y:16});
+gsap.set('#ecL3', {opacity:0});
+tl.fromTo('#endcard', {opacity:0, y:26}, {opacity:1, y:0, duration:.45, ease:'back.out(1.6)'}, B.card1);
+tl.to('#ecL2', {opacity:1, y:0, duration:.4, ease:'back.out(1.8)'}, B.card2);
+tl.to('#ecL3', {opacity:1, duration:.3}, B.card3);
+tl.to('#ecL3 .hlp', {scaleX:1, duration:.4, ease:'power2.out'}, B.card3 + .12);
+
+/* ---------------- reference-style captions (keywords highlighted) ---------------- */
+const capLabel = document.getElementById('caplabel');
+let capIdx = -1;
+function updateCaptions(t){
+  let idx = -1;
+  for(let i=0;i<CFG.phrases.length;i++){
+    const p = CFG.phrases[i];
+    if(t >= p.start-0.04 && t <= p.end+0.25){ idx = i; break; }
+  }
+  if(idx !== capIdx){
+    capIdx = idx;
+    if(idx < 0){ capLabel.style.opacity = 0; return; }
+    capLabel.innerHTML = CFG.phrases[idx].html;
+  }
+  if(idx < 0) return;
+  const p = CFG.phrases[idx];
+  let op = 1, dy = 0;
+  const pin = (t - (p.start-0.04)) / 0.18;
+  if(pin < 1){ op = Math.max(0,pin); dy = (1-pin)*14; }
+  if(t > p.end){ op = Math.max(0, 1 - (t - p.end)/0.25); }
+  capLabel.style.opacity = op;
+  capLabel.style.transform = 'translateY(' + dy + 'px)';
+}
+
+/* ---------------- fit / playback / export ---------------- */
+function fit(){
+  const s = Math.min(window.innerWidth/720, window.innerHeight/1280);
+  document.getElementById('stage').style.setProperty('--s', s);
+}
+window.addEventListener('resize', fit); fit();
+
+const vo = document.getElementById('vo'), mus = document.getElementById('mus'), amb = document.getElementById('amb');
+mus.volume = .4; amb.volume = .25;
+let started = false;
+function startAll(){
+  if(started) return; started = true;
+  vo.play().catch(function(){}); mus.play().catch(function(){}); amb.play().catch(function(){});
+  tl.play(0);
+}
+gsap.ticker.add(function(){
+  if(EXPORT) return;
+  updateCaptions(tl.time());
+  if(started && tl.time() >= TOTAL - 0.03){
+    vo.currentTime = 0; mus.currentTime = 0; amb.currentTime = 0;
+    tl.pause(0); started = false; startAll();
+  }
+});
+
+window.__seek = function(t){
+  tl.pause(t, false);
+  updateCaptions(t);
+};
+if(EXPORT){
+  window.__ready = false;
+  document.fonts.ready.then(function(){ window.__ready = true; });
+} else {
+  window.addEventListener('load', startAll);
+  window.addEventListener('pointerdown', startAll);
+  document.addEventListener('keydown', function(e){
+    if(e.code === 'Space'){ e.preventDefault(); tl.paused(!tl.paused()); }
+    if(e.key === 'r' || e.key === 'R'){ started=false; startAll(); }
+  });
+}
+</script>
+</body>
+</html>

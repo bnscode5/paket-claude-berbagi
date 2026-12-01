@@ -1,0 +1,5 @@
+name: "directing-stickman-videos"
+title: "Stickman Video Director"
+description: "Skill dari repo kaomei/stickman-video-director (MIT, dipasang 27 Nov 2026 setelah pindai keamanan penuh): mengubah topik/artikel/naskah menjadi video animasi stickman untuk YouTube/Shorts/TikTok. Di setup pengguna hanya Code Engine (B) yang dipakai — B1 Minimal Line Art, B2 Colorful Hand-Drawn, B3 Retro TV, B4 Survival Thriller, B5 Avatar Explainer, B6 Meme Story (9:16, cocok untuk fakta unik), B7 Pixel Theater, B8 Greek Mythology — render lokal dengan narasi Bahasa Indonesia suara Considerate Bell. Model Engine (A) tidak tersedia di wilayah akunnya. Gunakan setiap kali pengguna meminta video stickman."
+category: "Media and design"
+include_in_prompt: true

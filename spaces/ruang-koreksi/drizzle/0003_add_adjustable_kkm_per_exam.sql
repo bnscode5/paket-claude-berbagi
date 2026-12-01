@@ -1,0 +1,1 @@
+ALTER TABLE `exams` ADD COLUMN `kkm` integer DEFAULT 75 NOT NULL;

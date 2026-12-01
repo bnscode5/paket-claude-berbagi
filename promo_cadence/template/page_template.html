@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promo ProdukAnda v2 — Gaya Cadence</title>
+<style>__FONTS__</style>
+<script>__GSAP__</script>
+<style>
+  :root{
+    --cream:#F6F1E7; --wave:#EFE5CF; --ink:#16130E; --orange:#F06423;
+    --red:#D64545; --green:#1F9D66; --blue:#2456C8; --rust:#E4572E;
+    --brand1:#4B2FD8; --brand2:#7A5CFF; --sub:#6F695C; --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#DDD5C2;
+    font-family:"Noto Sans",sans-serif;color:var(--ink)}
+  #stage{position:absolute;left:50%;top:50%;width:720px;height:1280px;overflow:hidden;
+    background:var(--cream);
+    background-image:radial-gradient(rgba(22,19,14,.07) 2.2px, transparent 2.6px);
+    background-size:28px 28px;
+    transform:translate(-50%,-50%) scale(var(--s,1))}
+  #wave{position:absolute;left:0;bottom:0;width:720px;z-index:1}
+  .scene{position:absolute;inset:0;z-index:2;opacity:0}
+  /* ---------- shared chrome ---------- */
+  #pbar{position:absolute;top:0;left:0;width:720px;height:6px;background:rgba(22,19,14,.10);z-index:60}
+  #pfill{width:720px;height:6px;background:var(--orange);transform:scaleX(0);transform-origin:0 50%}
+  #lockup{position:absolute;left:48px;top:38px;z-index:50;display:flex;align-items:center;gap:14px}
+  #lmark{width:46px;height:46px;border-radius:13px;object-fit:cover;display:block;
+    box-shadow:0 4px 10px rgba(75,47,216,.35)}
+  #lname{font-family:"Archivo Black";font-size:27px;letter-spacing:.2px}
+  .pill{display:inline-flex;align-items:center;justify-content:center;border:3.5px solid var(--ink);
+    font-family:"Archivo Black";white-space:nowrap}
+  .kw{color:var(--orange)}
+  .spark{position:absolute;z-index:3}
+  .phone{position:absolute;background:#17171C;border-radius:52px;padding:14px;
+    box-shadow:0 26px 50px rgba(22,19,14,.30);opacity:0}
+  .screen{position:relative;border-radius:40px;overflow:hidden;background:#fff}
+  .screen img.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  /* ---------- scene 1 : landing ---------- */
+  #s1icon{position:absolute;left:50%;top:112px;width:178px;height:178px;border-radius:44px;
+    object-fit:cover;box-shadow:0 18px 38px rgba(75,47,216,.35);opacity:0}
+  #s1h{position:absolute;top:326px;width:720px;text-align:center;font-family:"Anton";
+    font-size:64px;line-height:1.12;letter-spacing:.5px}
+  #s1pill{position:absolute;left:50%;top:486px;height:64px;padding:0 42px;
+    border-radius:32px;background:var(--orange);color:#fff;font-size:27px;
+    box-shadow:0 10px 0 rgba(22,19,14,.14)}
+  #phone1{left:211px;top:592px;width:298px;border-radius:40px;padding:11px}
+  #screen1{width:276px;height:550px;border-radius:31px}
+  /* ---------- scene 2 : admin phone ---------- */
+  #s2title{position:absolute;top:128px;width:720px;text-align:center;font-family:"Archivo Black";font-size:37px}
+  #s2pill{position:absolute;left:50%;top:184px;height:60px;padding:0 36px;
+    border-radius:30px;background:var(--orange);color:#fff;font-size:28px}
+  #s2checks{position:absolute;top:266px;width:720px;display:flex;justify-content:center;gap:16px}
+  .fchk{height:48px;padding:0 20px;border-radius:24px;background:#fff;border:3px solid var(--ink);
+    font-family:"Archivo Black";font-size:21px;display:flex;align-items:center;gap:8px;opacity:0}
+  .fchk .ck{color:var(--green);font-size:23px}
+  #phone2{left:158px;top:340px;width:404px}
+  #screen2{width:376px;height:749px}
+  #badge{position:absolute;left:28px;top:946px;width:300px;border:3px solid var(--ink);border-radius:17px;
+    overflow:hidden;box-shadow:0 14px 28px rgba(22,19,14,.28);z-index:30;opacity:0;background:#fff}
+  #badge img{width:100%;display:block}
+  /* ---------- scene 3 : strikethrough ---------- */
+  #s3title{position:absolute;top:138px;width:720px;text-align:center;font-family:"Anton";font-size:60px}
+  #s3pill{position:absolute;left:50%;top:222px;height:64px;padding:0 38px;
+    border-radius:32px;background:var(--ink);color:#fff;font-size:28px}
+  .scard{position:absolute;left:60px;width:600px;height:120px;background:var(--card);
+    border:3.5px solid var(--ink);border-radius:24px;box-shadow:10px 12px 0 rgba(22,19,14,.13);opacity:0}
+  .scard .t{position:absolute;left:32px;top:20px;font-family:"Archivo Black";font-size:29px}
+  .scard .s{position:absolute;left:32px;top:62px;font-size:21px;color:var(--sub)}
+  .strike{position:absolute;left:22px;top:42px;width:556px;height:10px;border-radius:5px}
+  #s3rot{position:absolute;left:50%;top:838px;height:66px;min-width:360px;
+    padding:0 36px;border-radius:33px;background:var(--ink);color:#fff;font-size:26px}
+  #s3rot > span{position:absolute;left:0;top:0;width:100%;height:66px;display:flex;align-items:center;
+    justify-content:center;opacity:0}
+  #s3rot > span:first-child{position:relative;opacity:1}
+  /* ---------- scene 4 : AI generator ---------- */
+  #s4title{position:absolute;top:94px;width:720px;text-align:center;font-family:"Anton";
+    font-size:60px;letter-spacing:.5px}
+  #s4feats{position:absolute;top:182px;width:720px;display:flex;flex-direction:column;
+    align-items:center;gap:12px}
+  .frow{display:flex;justify-content:center;gap:12px}
+  .fpill{height:50px;padding:0 20px;border-radius:25px;background:#fff;border:3px solid var(--ink);
+    font-family:"Archivo Black";font-size:20px;display:flex;align-items:center;gap:8px;opacity:0;
+    box-shadow:5px 6px 0 rgba(22,19,14,.12)}
+  .fpill .dot{width:11px;height:11px;border-radius:50%;background:var(--orange);flex:none}
+  #phone4{left:158px;top:318px;width:404px}
+  #screen4{width:376px;height:749px}
+  #sheetWrap4{position:absolute;left:0;bottom:0;width:376px;height:507px;border-radius:26px 26px 0 0;
+    overflow:hidden;z-index:5;background:#F4F1FC;box-shadow:0 -10px 28px rgba(22,19,14,.22)}
+  #sheetWrap4 img{position:absolute;left:0;top:0;width:376px;height:507px;display:block}
+  #imgModul4{z-index:6}
+  #s4tinggal{position:absolute;left:50%;top:1114px;height:62px;padding:0 40px;
+    border-radius:31px;background:var(--orange);color:#fff;font-size:27px;
+    box-shadow:0 10px 0 rgba(22,19,14,.14)}
+  /* ---------- scene 5 : annoyances / resolve ---------- */
+  .apill{position:absolute;height:60px;padding:0 26px;border-radius:30px;background:#fff;
+    border:3px solid var(--red);font-family:"Archivo Black";font-size:23px;color:var(--ink);
+    display:flex;align-items:center;box-shadow:6px 8px 0 rgba(214,69,69,.16);opacity:0;white-space:nowrap}
+  #s5bottom{position:absolute;left:50%;top:1002px;height:68px;padding:0 42px;
+    border-radius:34px;background:var(--ink);color:#fff;font-size:28px}
+  #s5rapi{position:absolute;left:140px;top:418px;width:440px;height:58px;border-radius:29px;background:#fff;
+    border:3.5px solid var(--ink);font-family:"Archivo Black";font-size:22px;display:flex;
+    align-items:center;justify-content:center;opacity:0}
+  #s5dasbor{position:absolute;left:168px;top:500px;width:384px;height:80px;border-radius:40px;
+    background:linear-gradient(135deg,var(--brand1),var(--brand2));border:3.5px solid var(--ink);
+    color:#fff;font-family:"Archivo Black";font-size:33px;display:flex;align-items:center;
+    justify-content:center;opacity:0;box-shadow:0 12px 0 rgba(22,19,14,.14)}
+  /* ---------- scene 6 : closing ---------- */
+  #s6card{position:absolute;left:50px;top:188px;width:620px;background:#fff;border:4px solid var(--ink);
+    border-radius:32px;box-shadow:14px 16px 0 rgba(22,19,14,.14);padding:42px 40px 46px;
+    display:flex;flex-direction:column;align-items:center;opacity:0}
+  #s6brand{display:flex;align-items:center;gap:18px}
+  #s6icon{width:66px;height:66px;border-radius:17px;object-fit:cover;flex:none;
+    box-shadow:0 5px 12px rgba(75,47,216,.30)}
+  #s6mark{font-family:"Anton";font-size:82px;line-height:1.05;letter-spacing:.5px;
+    background:linear-gradient(120deg,var(--brand1),var(--brand2));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  #s6sub{margin-top:6px;font-size:16px;letter-spacing:4px;color:#6C6390;font-family:"Archivo Black"}
+  #s6terima{margin-top:30px;height:60px;padding:0 42px;border-radius:30px;border:3.5px solid var(--ink);
+    background:linear-gradient(135deg,var(--brand1),var(--brand2));color:#fff;
+    font-family:"Archivo Black";font-size:25px;display:inline-flex;align-items:center}
+  #s6checks{margin-top:30px;display:flex;flex-direction:column;gap:14px;width:452px}
+  .cchk{height:56px;border-radius:28px;background:#fff;border:2.5px solid var(--ink);
+    display:flex;align-items:center;gap:14px;padding:0 22px;font-family:"Archivo Black";font-size:22px;opacity:0}
+  .cchk .ck{width:31px;height:31px;border-radius:50%;background:var(--green);color:#fff;flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:18px}
+  #s6btn{margin-top:32px;height:74px;width:470px;border-radius:37px;background:var(--ink);color:#fff;
+    font-family:"Archivo Black";font-size:25px;display:flex;align-items:center;justify-content:center;
+    letter-spacing:.4px}
+  #s6bottom{position:absolute;left:50%;top:972px;height:68px;padding:0 40px;
+    border-radius:34px;background:var(--ink);color:#fff;font-size:26px}
+  #cursor{position:absolute;z-index:40;opacity:0;pointer-events:none}
+  #cring{position:absolute;z-index:39;border:4px solid var(--orange);border-radius:50%;opacity:0}
+  audio{display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="wave" width="720" height="180" viewBox="0 0 720 180" preserveAspectRatio="none">
+    <path d="M0,70 C180,20 420,120 720,55 L720,180 L0,180 Z" fill="#EFE5CF"/>
+  </svg>
+
+  <!-- ============ SCENE 1 · LANDING ============ -->
+  <div class="scene" id="scene1">
+    <svg class="spark" style="left:120px;top:150px" width="32" height="32" viewBox="0 0 34 34"><path d="M17 0 L20 14 L34 17 L20 20 L17 34 L14 20 L0 17 L14 14 Z" fill="#F06423"/></svg>
+    <svg class="spark" style="left:572px;top:210px" width="26" height="26" viewBox="0 0 34 34"><path d="M17 0 L20 14 L34 17 L20 20 L17 34 L14 20 L0 17 L14 14 Z" fill="#16130E"/></svg>
+    <svg class="spark" style="left:96px;top:700px" width="28" height="28" viewBox="0 0 34 34"><path d="M17 0 L20 14 L34 17 L20 20 L17 34 L14 20 L0 17 L14 14 Z" fill="#F06423"/></svg>
+    <img id="s1icon" src="shots/icon.png" alt="">
+    <div id="s1h"><div id="s1h1">SELAMAT DATANG</div><div id="s1h2">DI <span class="kw">PRODUKANDA</span></div></div>
+    <div class="pill" id="s1pill">PLATFORM GURU DIGITAL</div>
+    <div class="phone" id="phone1">
+      <div class="screen" id="screen1">
+        <img class="fill" id="imgWelcome" src="shots/welcome.jpg" alt="">
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 2 · ADMIN PHONE ============ -->
+  <div class="scene" id="scene2">
+    <div id="s2title">Administrasi guru,</div>
+    <div class="pill" id="s2pill">BERES TANPA RIBET</div>
+    <div id="s2checks">
+      <div class="fchk" id="chk1"><span class="ck">✓</span>Presensi</div>
+      <div class="fchk" id="chk2"><span class="ck">✓</span>Jurnal</div>
+      <div class="fchk" id="chk3"><span class="ck">✓</span>Nilai</div>
+    </div>
+    <div class="phone" id="phone2">
+      <div class="screen" id="screen2">
+        <img class="fill" id="imgDash" src="shots/dashboard.jpg" alt="">
+        <img class="fill" id="imgGuru" src="shots/guru.jpg" alt="">
+      </div>
+    </div>
+    <div id="badge"><img src="shots/chips.jpg" alt=""></div>
+  </div>
+
+  <!-- ============ SCENE 3 · STRIKETHROUGH ============ -->
+  <div class="scene" id="scene3">
+    <div id="s3title">GAK PERLU</div>
+    <div class="pill" id="s3pill">CARA RIBET&nbsp;<span class="kw">INI</span></div>
+    <div class="scard" id="card1" style="top:344px">
+      <div class="t">Jurnal Tulis Tangan</div><div class="s">berjam-jam setiap minggu</div>
+      <div class="strike" id="strike1" style="background:#E4572E"></div>
+    </div>
+    <div class="scard" id="card2" style="top:496px">
+      <div class="t">Rekap Presensi Manual</div><div class="s">rawan salah hitung</div>
+      <div class="strike" id="strike2" style="background:#2456C8"></div>
+    </div>
+    <div class="scard" id="card3" style="top:648px">
+      <div class="t">Dokumen Tercecer</div><div class="s">dicari saat dibutuhkan</div>
+      <div class="strike" id="strike3" style="background:#1F9D66"></div>
+    </div>
+    <div class="pill" id="s3rot">
+      <span>TULIS&nbsp;<span class="kw">TANGAN</span></span>
+      <span>HITUNG&nbsp;<span class="kw">MANUAL</span></span>
+      <span>TERCECER</span>
+    </div>
+  </div>
+
+  <!-- ============ SCENE 4 · AI GENERATOR ============ -->
+  <div class="scene" id="scene4">
+    <div id="s4title">AI <span class="kw">GENERATOR</span></div>
+    <div id="s4feats">
+      <div class="frow">
+        <div class="fpill" id="fp1"><span class="dot"></span>GEN CP/ATP</div>
+        <div class="fpill" id="fp2"><span class="dot"></span>GEN RPP</div>
+        <div class="fpill" id="fp3"><span class="dot"></span>GEN MATERI</div>
+      </div>
+      <div class="frow">
+        <div class="fpill" id="fp4"><span class="dot"></span>GEN SOAL</div>
+        <div class="fpill" id="fp5"><span class="dot"></span>MODUL AJAR</div>
+      </div>
+    </div>
+    <div class="phone" id="phone4">
+      <div class="screen" id="screen4">
+        <img class="fill" id="imgDash4" src="shots/dashboard.jpg" alt="">
+        <div id="sheetWrap4"><img id="imgMenu4" src="shots/menu.jpg" alt=""></div>
+        <img class="fill" id="imgModul4" src="shots/modul.jpg" alt="">
+      </div>
+    </div>
+    <div class="pill" id="s4tinggal">TINGGAL PAKAI</div>
+  </div>
+
+  <!-- ============ SCENE 5 · ANNOYANCES / RESOLVE ============ -->
+  <div class="scene" id="scene5">
+    <div class="apill" id="ap1" style="left:52px;top:296px">Deadline Laporan</div>
+    <div class="apill" id="ap2" style="left:336px;top:428px">Salah Hitung Nilai</div>
+    <div class="apill" id="ap3" style="left:64px;top:556px">Format Berubah-ubah</div>
+    <div class="apill" id="ap4" style="left:352px;top:684px">Arsip Berserakan</div>
+    <div class="apill" id="ap5" style="left:128px;top:806px">Rekap Tengah Malam</div>
+    <div id="s5rapi">TERSIMPAN RAPI &amp; TERPANTAU</div>
+    <div id="s5dasbor">SATU DASBOR ✓</div>
+    <div class="pill" id="s5bottom">GAK PERLU&nbsp;<span class="kw">URUS</span></div>
+  </div>
+
+  <!-- ============ SCENE 6 · CLOSING ============ -->
+  <div class="scene" id="scene6">
+    <div id="s6card">
+      <div id="s6brand">
+        <img id="s6icon" src="shots/icon.png" alt="">
+        <div>
+          <div id="s6mark">ProdukAnda</div>
+          <div id="s6sub">SISTEM ADMINISTRASI GURU</div>
+        </div>
+      </div>
+      <div id="s6terima">TERIMA BERES</div>
+      <div id="s6checks">
+        <div class="cchk" id="cc1"><span class="ck">✓</span>Presensi &amp; jurnal rapi</div>
+        <div class="cchk" id="cc2"><span class="ck">✓</span>Perangkat ajar oleh AI</div>
+        <div class="cchk" id="cc3"><span class="ck">✓</span>Dokumen aman tersimpan</div>
+      </div>
+      <div id="s6btn">www.produkanda.com</div>
+    </div>
+    <div class="pill" id="s6bottom">DARI PRESENSI SAMPAI&nbsp;<span class="kw">LAPORAN</span></div>
+    <div id="cring" style="left:466px;top:722px;width:52px;height:52px"></div>
+    <svg id="cursor" width="40" height="56" viewBox="0 0 40 56">
+      <path d="M4 2 L4 40 L13 31 L19 47 L25 44 L19 29 L31 29 Z" fill="#FFFFFF" stroke="#16130E" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <div id="lockup"><img id="lmark" src="shots/icon.png" alt=""><div id="lname">ProdukAnda</div></div>
+  <div id="pbar"><div id="pfill"></div></div>
+  <audio id="vo" src="narration.wav" preload="auto"></audio>
+  <audio id="mus" src="music.wav" loop preload="auto"></audio>
+</div>
+
+<script>
+const CFG = __CONFIG__;
+const EXPORT = location.search.includes('export');
+const TOTAL = CFG.total;
+const B = CFG.beats;
+const tl = gsap.timeline({paused:true, defaults:{ease:'power2.out'}});
+tl.to({}, {duration:TOTAL}, 0);
+tl.to('#pfill', {scaleX:1, duration:TOTAL, ease:'none'}, 0);
+
+/* scene hard cuts */
+const cuts = [[ '#scene1', 0, B.cut2 ], [ '#scene2', B.cut2, B.cut3 ],
+              [ '#scene3', B.cut3, B.cut4 ], [ '#scene4', B.cut4, B.cut5 ],
+              [ '#scene5', B.cut5, B.cut6 ], [ '#scene6', B.cut6, TOTAL ]];
+cuts.forEach(function(c){
+  if(c[1] === 0) gsap.set(c[0], {opacity:1});
+  else tl.set(c[0], {opacity:1}, c[1]);
+  if(c[2] < TOTAL) tl.set(c[0], {opacity:0}, c[2]);
+});
+function pop(id, t, from){
+  from = from || {};
+  const to = {scale:1, opacity:1, duration:.38, ease:'back.out(2.1)'};
+  if(from.xPercent !== undefined) to.xPercent = from.xPercent;
+  tl.fromTo(id, Object.assign({scale:.4, opacity:0}, from), to, t);
+}
+
+/* ===== S1 landing ===== */
+pop('#s1icon', B.icon, {xPercent:-50});
+tl.to('#s1icon', {scale:1.05, duration:.18, yoyo:true, repeat:1}, B.icon + .42);
+tl.fromTo('#s1h1', {y:36, opacity:0}, {y:0, opacity:1, duration:.4}, B.h1);
+tl.fromTo('#s1h2', {y:36, opacity:0}, {y:0, opacity:1, duration:.4}, B.h2);
+pop('#s1pill', B.pill1, {xPercent:-50, rotation:-2});
+tl.fromTo('#phone1', {y:90, opacity:0, rotation:3},
+  {y:0, opacity:1, rotation:0, duration:.6, ease:'back.out(1.3)'}, B.phone1);
+document.querySelectorAll('.spark').forEach(function(el, i){
+  tl.to(el, {scale:.65, opacity:.55, duration:.8, yoyo:true, repeat:3, ease:'sine.inOut'}, .3 + i*.25);
+});
+
+/* ===== S2 admin phone ===== */
+tl.fromTo('#s2title', {y:26, opacity:0}, {y:0, opacity:1, duration:.35}, B.s2title);
+pop('#s2pill', B.s2pill, {xPercent:-50});
+tl.fromTo('#phone2', {y:90, opacity:0, rotation:3.5},
+  {y:0, opacity:1, rotation:0, duration:.6, ease:'back.out(1.3)'}, B.phone2);
+gsap.set('#imgGuru', {xPercent:105});
+tl.to('#imgGuru', {xPercent:0, duration:.55, ease:'power3.inOut'}, B.guru);
+tl.to('#imgDash', {xPercent:-18, duration:.55, ease:'power3.inOut'}, B.guru);
+pop('#chk1', B.chk1); pop('#chk2', B.chk2); pop('#chk3', B.chk3);
+pop('#badge', B.badge, {rotation:-4});
+tl.to('#badge', {y:-8, duration:1.1, yoyo:true, repeat:2, ease:'sine.inOut'}, B.badge + .4);
+tl.to('#badge', {x:-76, opacity:0, duration:.34, ease:'power2.in'}, B.badgeOut);
+
+/* ===== S3 strikethrough ===== */
+tl.fromTo('#s3title', {y:30, opacity:0}, {y:0, opacity:1, duration:.35}, B.s3title);
+pop('#s3pill', B.s3pill, {xPercent:-50});
+[['#card1', B.card1], ['#card2', B.card2], ['#card3', B.card3]].forEach(function(c){
+  tl.fromTo(c[0], {x:-46, opacity:0}, {x:0, opacity:1, duration:.4, ease:'back.out(1.6)'}, c[1]);
+});
+gsap.set('.strike', {scaleX:0, rotation:-1.6, transformOrigin:'0 50%'});
+[['#strike1', '#card1', B.strike1], ['#strike2', '#card2', B.strike2], ['#strike3', '#card3', B.strike3]
+].forEach(function(s){
+  tl.to(s[0], {scaleX:1, duration:.32, ease:'power3.in'}, s[2]);
+  tl.to(s[1] + ' .t, ' + s[1] + ' .s', {opacity:.45, duration:.3}, s[2] + .2);
+});
+const rotSpans = document.querySelectorAll('#s3rot > span');
+tl.set(rotSpans[1], {opacity:1, scale:1}, B.rot2);
+tl.set(rotSpans[0], {opacity:0}, B.rot2);
+tl.set(rotSpans[2], {opacity:1}, B.rot3);
+tl.set(rotSpans[1], {opacity:0}, B.rot3);
+pop('#s3rot', B.rot1, {xPercent:-50});
+
+/* ===== S4 AI generator ===== */
+tl.fromTo('#s4title', {y:30, opacity:0}, {y:0, opacity:1, duration:.35}, B.s4title);
+tl.fromTo('#phone4', {y:90, opacity:0, rotation:3.5},
+  {y:0, opacity:1, rotation:0, duration:.6, ease:'back.out(1.3)'}, B.phone4);
+gsap.set('#sheetWrap4', {yPercent:108});
+tl.to('#sheetWrap4', {yPercent:0, duration:.55, ease:'power3.out'}, B.sheet4);
+pop('#fp1', B.fp1); pop('#fp2', B.fp2); pop('#fp3', B.fp3); pop('#fp4', B.fp4); pop('#fp5', B.fp5);
+gsap.set('#imgModul4', {xPercent:105});
+tl.to('#imgModul4', {xPercent:0, duration:.55, ease:'power3.inOut'}, B.modulSlide);
+pop('#s4tinggal', B.tinggal, {xPercent:-50});
+tl.to('#s4tinggal', {scale:1.06, duration:.16, yoyo:true, repeat:1}, B.tinggal + .42);
+
+/* ===== S5 annoyances / resolve ===== */
+const ap = [['#ap1', B.ap1, -5], ['#ap2', B.ap2, 4], ['#ap3', B.ap3, 3],
+            ['#ap4', B.ap4, -4], ['#ap5', B.ap5, 5]];
+ap.forEach(function(p){
+  pop(p[0], p[1], {rotation:p[2]});
+  tl.to(p[0], {y:-11, rotation:p[2] + 1.2, duration:1.15, yoyo:true, repeat:3, ease:'sine.inOut'}, p[1] + .4);
+  tl.to(p[0], {scale:.55, opacity:0, y:120, duration:.4, ease:'power2.in'}, B.shrink);
+});
+pop('#s5bottom', B.s5bottom, {xPercent:-50});
+pop('#s5rapi', B.rapi);
+pop('#s5dasbor', B.dasbor);
+tl.to('#s5dasbor', {scale:1.05, duration:.18, yoyo:true, repeat:1}, B.dasbor + .42);
+
+/* ===== S6 closing ===== */
+tl.fromTo('#s6card', {y:44, opacity:0, scale:.94}, {y:0, opacity:1, scale:1, duration:.5, ease:'back.out(1.5)'}, B.s6card);
+tl.fromTo('#s6mark', {scale:.6, opacity:0}, {scale:1, opacity:1, duration:.4, ease:'back.out(2)'}, B.s6mark);
+pop('#s6terima', B.terima);
+[['#cc1', B.cc1], ['#cc2', B.cc2], ['#cc3', B.cc3]].forEach(function(c){
+  tl.fromTo(c[0], {x:-34, opacity:0}, {x:0, opacity:1, duration:.35, ease:'back.out(1.8)'}, c[1]);
+});
+tl.fromTo('#s6btn', {scale:.7, opacity:0}, {scale:1, opacity:1, duration:.4, ease:'back.out(2)'}, B.btn);
+pop('#s6bottom', B.s6bottom, {xPercent:-50});
+gsap.set('#cursor', {left:612, top:1064});
+tl.to('#cursor', {opacity:1, duration:.25}, B.cursorIn);
+tl.to('#cursor', {left:486, top:742, duration:.75, ease:'power2.inOut'}, B.cursorIn + .1);
+tl.to('#cursor', {scale:.82, duration:.12, yoyo:true, repeat:1, transformOrigin:'15% 8%'}, B.click);
+tl.fromTo('#cring', {scale:.3, opacity:.9}, {scale:1.5, opacity:0, duration:.5, ease:'power1.out'}, B.click);
+tl.to('#s6btn', {scale:.96, duration:.12, yoyo:true, repeat:1}, B.click);
+
+/* ---------------- fit / playback / export ---------------- */
+function fit(){
+  const s = Math.min(window.innerWidth/720, window.innerHeight/1280);
+  document.getElementById('stage').style.setProperty('--s', s);
+}
+window.addEventListener('resize', fit); fit();
+const vo = document.getElementById('vo'), mus = document.getElementById('mus');
+mus.volume = .10;
+let started = false;
+function startAll(){
+  if(started) return; started = true;
+  vo.play().catch(function(){}); mus.play().catch(function(){}); tl.play(0);
+}
+gsap.ticker.add(function(){
+  if(EXPORT) return;
+  if(started && tl.time() >= TOTAL - 0.03){
+    vo.currentTime = 0; mus.currentTime = 0; tl.pause(0); started = false; startAll();
+  }
+});
+window.__seek = function(t){ tl.pause(t, false); };
+if(EXPORT){
+  window.__ready = false;
+  document.fonts.ready.then(function(){ window.__ready = true; });
+} else {
+  window.addEventListener('load', startAll);
+  window.addEventListener('pointerdown', startAll);
+}
+</script>
+</body>
+</html>

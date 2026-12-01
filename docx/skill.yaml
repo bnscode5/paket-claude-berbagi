@@ -1,0 +1,5 @@
+name: "docx"
+title: "Docx — Word Documents (Anthropic)"
+description: "Create, read, edit and manipulate Word .docx/.dotx documents: professional formatting, tables of contents, tracked changes/redlining, comments, find-and-replace, image insertion. Official Anthropic document skill, installed 27 Nov 2026 from anthropics/skills. Complements the user's document studio and PDF Muse."
+category: "Documents and office"
+include_in_prompt: true
