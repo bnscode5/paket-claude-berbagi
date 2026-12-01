@@ -34,6 +34,10 @@ sesuaikan dengan penggunanya sendiri.
   memeriksa secara berkala memboroskan token dan perhatian. Satu agen yang
   menjalankan perintah, dengan verifikasi di titik yang penting, bekerja lebih
   baik.
+- **Dua gerbang untuk eksekusi otomatis.** Persetujuan hanya memasukkan tugas
+  ke antrean (tugas belum bergerak); perintah eksekusi yang terpisah dari
+  pengguna yang memulai kerja nyata. Jangan samakan "disetujui" dengan
+  "dijalankan".
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -70,6 +74,41 @@ sesuaikan dengan penggunanya sendiri.
 - **Ritme seri harian**: produksi sore, tayang jam utama malam; evaluasi dari
   analitik platform setelah satu siklus penuh (seminggu), bukan dari satu
   video.
+- **Uji jam tayang bergantian.** Coba slot jam yang berbeda dari hari ke hari
+  dan bandingkan views setelah 1 jam dan 24 jam dari data akun sendiri; satu
+  video per hari, jangan spam.
+- **Judul Short pendek.** Judul panjang terasa ramai di layar kecil; satu
+  frasa yang memancing rasa penasaran sudah cukup.
+- **Revisi video: perubahannya harus terlihat.** Beri nama berkas baru setiap
+  revisi, buat perbedaannya kentara, dan jadikan layar fitur sebagai pahlawan
+  adegan yang dinarasikan.
+- **Aset aman lisensi.** Suara/gambar suasana yang dibuat sendiri atau
+  dihasilkan dari kode tidak terkena klaim hak cipta; untuk efek/meme pakai
+  pustaka berlisensi jelas (bebas komersial, tanpa atribusi) — unduhan
+  komunitas tanpa lisensi pakai ulang berisiko untuk konten termonetisasi.
+- **Klip dari siaran langsung: tunggu rekamannya.** Akses platform bisa
+  dibatasi saat siaran masih berjalan; klip baru bisa dibuat dengan andal
+  setelah rekaman/VOD tersedia.
+- **Narasi berseri: siapkan materi berikutnya lebih dulu.** Ambil bab/episode
+  berikut sebelum sesi berakhir supaya pembacaan berlanjut tanpa jeda
+  menunggu konfirmasi.
+- **Pipa klip dari transkrip, bukan dari kata kunci semata.** Nomor segmen
+  transkrip sebagai protokol, penjaga durasi mekanis, buang tumpang tindih di
+  atas 50% lalu isi ulang dari kandidat berikut, jendela transkrip panjang
+  dengan tumpang tindih antar-jendela, potong senyap opsional, koreksi
+  transkrip sebelum render, dan normalisasi loudness sebelum ekspor.
+- **Kampanye klip berbayar (UGC): patuhi brief persis.** Watermark dan hashtag
+  resmi wajib dipakai apa adanya — ditempatkan di ruang kosong, desainnya
+  tidak diubah; views dihitung per video, klaim manual setelah melewati
+  ambang minimum, dan views non-organik hangus. Watermark pribadi cukup kecil
+  dan transparan di pojok — yang penting sumbernya ketahuan.
+- **Render berat pindah ke GPU sewa, dan jaga bebannya.** Buat still/draf
+  lokal, render frame demi frame di GPU sewa, lalu finishing (suara,
+  subtitle) lokal; ada lingkungan GPU yang menjatuhkan render berbasis WebGL
+  ke CPU, jadi pilih lingkungan yang benar-benar memakai GPU-nya. Render
+  panjang di bawah beban mesin tinggi bisa gugur di tengah dan menghasilkan
+  berkas rusak — ringankan resep dan selalu verifikasi berkas hasil (putar /
+  cek frame) sebelum dikirim.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -108,6 +147,12 @@ sesuaikan dengan penggunanya sendiri.
 - **Kredensial tidak pernah ikut paket**: kunci API, token, cookies, kata
   sandi, dan berkas `.env` selalu dikecualikan. Penerima menyiapkan koneksinya
   sendiri lewat alur aman di akunnya.
+- **Kode otorisasi OAuth terikat pada sesi loginnya.** Kode/device-code terikat
+  pada verifier PKCE sesi itu — jangan tutup sesi sebelum otorisasi selesai,
+  atau kodenya tidak berlaku.
+- **Aplikasi statis tidak menyimpan keadaan.** Di aplikasi client-only,
+  antrean/data hanya hidup di sesi halaman dan hilang saat halaman ditutup;
+  keadaan permanen butuh penyimpanan server.
 - **Batasan alat GitHub**: aplikasi/integrasi GitHub pada umumnya tidak bisa
   membuat repositori baru dan tidak bisa menulis berkas workflow (ditolak
   403) — pemilik akun membuat repo kosongnya sendiri, dan berkas workflow
@@ -131,7 +176,11 @@ sesuaikan dengan penggunanya sendiri.
 - **Satu sumber kebenaran versi**: selesaikan dan kunci dulu versi di tempat
   utama (mis. aplikasi yang berjalan), baru samakan paket salinannya persis
   dari versi itu, terakhir naikkan ke GitHub. Jangan mengedit dua salinan
-  secara bersamaan — pasti tumpang tindih.
+  secara bersamaan — pasti tumpang tindih. Jangan sinkron dari versi antara —
+  hanya dari build final yang sudah disetujui.
+- **Tahap 0 sebelum eksekutor bekerja: selaraskan salinan kerja.** Samakan
+  dulu salinan kerja dengan versi terbaru yang sudah disetujui, supaya
+  eksekutor tidak menimpa hasil yang sudah dikunci.
 - **Edit lokal → pratinjau lokal → unggah hanya setelah persetujuan eksplisit.**
   Kata kunci persetujuan disepakati di awal (mis. "fix") supaya tidak ada
   unggahan yang terjadi karena salah tafsir.
@@ -145,3 +194,5 @@ sesuaikan dengan penggunanya sendiri.
 *Dokumen ini pengetahuan umum hasil penyaringan. Ia tidak berisi data pribadi
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
+
+*Diperbarui: 2 Desember 2026.*
