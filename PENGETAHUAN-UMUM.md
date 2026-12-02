@@ -38,6 +38,10 @@ sesuaikan dengan penggunanya sendiri.
   ke antrean (tugas belum bergerak); perintah eksekusi yang terpisah dari
   pengguna yang memulai kerja nyata. Jangan samakan "disetujui" dengan
   "dijalankan".
+- **Tulis berkas keadaan secara atomik.** Penulisan yang terpotong di tengah
+  bisa me-reset seluruh keadaan (mis. daftar slot kembali ke bawaan).
+  Tulis ke berkas sementara, lalu ganti berkas aslinya — dan simpan salinan
+  cadangan berkas keadaan.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -88,7 +92,44 @@ sesuaikan dengan penggunanya sendiri.
   komunitas tanpa lisensi pakai ulang berisiko untuk konten termonetisasi.
 - **Klip dari siaran langsung: tunggu rekamannya.** Akses platform bisa
   dibatasi saat siaran masih berjalan; klip baru bisa dibuat dengan andal
-  setelah rekaman/VOD tersedia.
+  setelah rekaman/VOD tersedia — kadang rekaman baru muncul beberapa hari
+  kemudian.
+- **Gerbang resolusi sebelum render.** Periksa resolusi sumber dengan
+  pemeriksa metadata sebelum merender; potongan wajib minimal 1280×720.
+  Bila yang didapat hanya 360p, berhenti dan laporkan — jangan merender
+  hasil upscale yang buram.
+- **Durasi klip: sampai 2–3 menit.** Batas keras lama 90 detik boleh
+  dilonggarkan bila momennya butuh ruang; potongan tetap jatuh di ujung
+  kalimat/segmen transkrip, bukan di tengah kalimat.
+- **Momen aksi: tarik awalnya.** Untuk momen yang puncaknya berupa aksi,
+  mulai klip 10–15 detik sebelum kalimat puncak supaya aksinya ikut
+  terekam, bukan hanya reaksinya.
+- **Dinding bot platform video berbasis reputasi IP.** Bila unduhan dari IP
+  pusat data ditolak berulang, mengganti flag/klien alat unduh tidak
+  memulihkan kualitas HD — hambatannya reputasi alamat IP, bukan resepnya.
+  Token proof-of-origin hanya memperbaiki galat 403 pada URL format, bukan
+  penolakan berbasis IP. Setelah HTTP 429, berhenti total sampai batasnya
+  pulih; mencoba-coba saat masih panas justru memperpanjang hukuman.
+  Jalur keluar yang dilaporkan memperbaiki: koneksi rumahan, lalu proxy
+  residensial, lalu VPN/terowongan — pusat data lain menghadapi dinding
+  yang sama.
+- **Audio generator video tidak bisa diandalkan untuk dialog.** Dialog yang
+  dihasilkan per klip sering diciptakan, diulang, atau muncul di adegan
+  yang diminta senyap. Alur yang benar: semua klip dibuat bisu, lalu satu
+  file sulih suara kontinu (satu suara, satu take) membawa seluruh suara.
+- **Konsistensi tokoh di video generatif.** Satu foto induk per tokoh,
+  turunkan semua gambar acuan darinya; daftarkan tokoh sebagai karakter
+  bernama dengan referensi wajah dan seluruh badan; tempel blok deskripsi
+  tokoh verbatim PALING DEPAN setiap prompt; satu klip satu aksi; sambung
+  klip lewat frame terakhir klip sebelumnya atau fitur extend (maksimal
+  2–3 kali berturut-turut).
+- **Video naratif tanpa wajah.** Naskah 120–160 kata untuk 60 detik,
+  struktur empat ketukan (peringatan awal → detail makin aneh → aturan
+  dilanggar → twist satu kalimat), tanpa gore; ketakutan dibawa benda,
+  bukan wajah. Gambar suasana tanpa orang bisa dibuat tanpa kredit video
+  sama sekali, digerakkan zoom/pan pelan secara lokal.
+- **Unggah lewat web desktop.** Untuk unggahan ke platform, jalur web
+  desktop sering lebih andal dan teliti daripada mode mobile.
 - **Narasi berseri: siapkan materi berikutnya lebih dulu.** Ambil bab/episode
   berikut sebelum sesi berakhir supaya pembacaan berlanjut tanpa jeda
   menunggu konfirmasi.
@@ -136,6 +177,22 @@ sesuaikan dengan penggunanya sendiri.
 - **Kalibrasi template dari satu lembar asli** per format (jumlah opsi
   berbeda = template berbeda); uji terhadap bacaan visual sampai cocok penuh
   sebelum dipakai massal, dan proses per batch kecil (5–10 lembar).
+- **Catat pendekatan kalibrasi yang gagal, jangan diulang.** Yang terbukti
+  gagal: deteksi kotak penanda, warp perspektif dari tepi kertas, deteksi
+  lingkaran Hough, dan transformasi global tunggal untuk foto miring.
+  Yang bekerja: deteksi pusat lingkaran lewat kontur, fit kisi per blok,
+  ambang kegelapan relatif yang diklamp; soal di pita abu-abu ditandai
+  ragu dan dipotong jadi strip gambar untuk dicek visual.
+- **Verifikasi kunci jawaban dengan mengerjakan ulang tiap soal.** Dokumen
+  soal sering tidak memuat kunci tercetak — kunci dibuat dari pengerjaan
+  ulang, bukan pencocokan. Bila tidak ada jawaban benar di antara opsi,
+  itu ketetapan guru, bukan tebakan mesin; beri tahu pengguna dan pisahkan
+  perlakuannya. Format semua opsi setara (mis. jumlah angka desimal sama)
+  supaya format yang berbeda sendiri tidak mengisyaratkan jawaban.
+- **PDF per kelas vs foto: biaya baca sama.** Halaman PDF tetap dibaca
+  sebagai gambar; yang memengaruhi biaya adalah ukuran piksel, bukan
+  ukuran berkas. Jangan pakai filter peningkat kontras agresif dari
+  aplikasi pemindai — bisa menghapus tulisan pensil tipis.
 
 ## 5. Berbagi paket skill lewat GitHub
 
@@ -147,6 +204,12 @@ sesuaikan dengan penggunanya sendiri.
 - **Kredensial tidak pernah ikut paket**: kunci API, token, cookies, kata
   sandi, dan berkas `.env` selalu dikecualikan. Penerima menyiapkan koneksinya
   sendiri lewat alur aman di akunnya.
+- **Berkas cookie ekspor = kredensial.** Ekspor cookie browser setara kata
+  sandi: jangan dibagikan ke siapa pun dan jangan dipakai nilainya;
+  memeriksa isinya saja cukup untuk tahu apakah ia memuat yang dicari.
+- **Verifikasi status repo dari pengaturannya.** Publik/privat sebuah repo
+  dicek dari pengaturan repo dan akses tanpa login — bukan dari rencana
+  awal atau laporan pertama.
 - **Kode otorisasi OAuth terikat pada sesi loginnya.** Kode/device-code terikat
   pada verifier PKCE sesi itu — jangan tutup sesi sebelum otorisasi selesai,
   atau kodenya tidak berlaku.
@@ -188,6 +251,14 @@ sesuaikan dengan penggunanya sendiri.
   kuota gambar bisa habis tanpa indikator, hanya muncul sebagai penolakan
   permintaan) — perlakukan penolakan beruntun sebagai sinyal kuota, bukan
   sebagai kesalahan berkas.
+- **Jangan mengotomatiskan rotasi akun untuk mengelabui batas pemakaian.**
+  Kebijakan layanan umumnya melarang rotasi/switching akun otomatis;
+  ganti akun manual lewat alur sign-in resmi saja, dan jangan pernah
+  memakai akun utama sebagai cadangan.
+- **Limpahkan eksekusi yang terlalu berat ke model lain.** Bila satu
+  agen/model kehabisan kuota atau pekerjaannya terlalu berat, alihkan
+  eksekusinya ke model lain yang tersedia — tetap satu eksekutor dalam
+  satu waktu, dan agen utama tetap memeriksa hasilnya sebelum melapor.
 
 ---
 
@@ -195,4 +266,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 2 Desember 2026.*
+*Diperbarui: 3 Desember 2026.*
