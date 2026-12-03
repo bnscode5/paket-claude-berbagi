@@ -42,6 +42,23 @@ sesuaikan dengan penggunanya sendiri.
   bisa me-reset seluruh keadaan (mis. daftar slot kembali ke bawaan).
   Tulis ke berkas sementara, lalu ganti berkas aslinya — dan simpan salinan
   cadangan berkas keadaan.
+- **Periksa aktivitas automasi sendiri dulu sebelum mengangkat alarm
+  keamanan.** Peringatan login baru atau perangkat baru bisa berasal dari
+  automasi sendiri (unggahan terjadwal, pemasangan produk, tugas latar) —
+  cocokkan dulu dengan pekerjaan yang sedang berjalan sebelum menyimpulkan
+  ada penyusup.
+- **Angka progres dihitung dari data nyata.** Level, EXP, persentase, dan
+  angka gamifikasi lain dihitung dari pekerjaan yang benar-benar selesai
+  (mis. tugas yang terarsip), bukan angka hiasan — angka yang tidak berakar
+  pada data akan ketahuan saat diuji.
+- **Tampilkan nomor versi yang terlihat di setiap build.** Cap versi di kaki
+  halaman/aplikasi supaya versi yang benar-benar tayang di perangkat
+  pengguna bisa dicek sekali pandang — penting saat pembaruan tertahan
+  cache perangkat.
+- **Validasi satu dulu sebelum batch.** Untuk pekerjaan berseri (beberapa
+  klip, beberapa bab), selesaikan dan nilai satu item dulu sampai lolos QC
+  sebelum merender/mengirim sisanya — pola kesalahan yang sama tidak
+  terulang di seluruh batch.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -149,7 +166,47 @@ sesuaikan dengan penggunanya sendiri.
   ke CPU, jadi pilih lingkungan yang benar-benar memakai GPU-nya. Render
   panjang di bawah beban mesin tinggi bisa gugur di tengah dan menghasilkan
   berkas rusak — ringankan resep dan selalu verifikasi berkas hasil (putar /
-  cek frame) sebelum dikirim.
+  cek frame) sebelum dikirim. Di mesin RAM kecil, render panjang dibagi per
+  segmen (±2.000 frame) dengan browser di-restart tiap segmen lalu digabung —
+  memori browser membengkak seiring frame dalam satu sesi dan bisa habis di
+  tengah jalan.
+- **Model video open-source besar butuh GPU besar.** Model 14B tidak muat di
+  GPU 16 GB; varian terkuantisasi 5B muat tetapi lambat (perkiraan belasan
+  menit per klip 5 detik) dan kualitasnya di bawah layanan video generatif
+  komersial — uji satu klip dulu sebelum berkomitmen pada jalur ini.
+- **Alur storyboard dulu di model chat, baru render di layanan video.**
+  Buat storyboard/panel di model chat (tanpa kredit video), potong panel
+  secara lokal, baru render di layanan video generatif — dalam dua
+  perbandingan nyata, jalur ini menghabiskan sekitar 16–20 menit dan 30
+  kredit, sedangkan membuat storyboard langsung di layanan video memakan
+  sekitar 22–40 menit dan 30–64 kredit (percobaan gagal ikut terhitung),
+  dan hasilnya lebih setia pada panel acuan serta klip pertamanya
+  benar-benar senyap. Audit tiap panel sebelum render: panel chat bisa
+  membawa cacat ke video — teks/lencana cetak ikut terbawa, dan bentuk
+  produk bisa berubah; jalur langsung lebih bersih dari teks layar tetapi
+  logonya bisa kurang terbaca.
+- **Video promosi/UGC: senyap total, tanpa subtitle bakar, overlay harga
+  wajib.** Video jenis ini dibuat tanpa suara bawaan sama sekali (satu sulih
+  suara terpisah adalah satu-satunya suara), tanpa subtitle yang dibakar ke
+  video, dan overlay harga promosi (harga coret + harga promo + persen
+  diskon, angka persis seperti di marketplace) ditambahkan saat editing —
+  jangan mengandalkan lencana harga yang tercetak di panel AI.
+- **Rencanakan pembuangan audio hasil generate sejak awal.** Layanan video
+  generatif umumnya tidak menyediakan tombol membisukan trek audio hasil
+  generate; audio yang bocor (ucapan acak, dialog karangan) harus dibuang
+  di tahap edit dan diganti satu sulih suara kontinu. Bila ada setelan
+  "video senyap", aktifkan sebelum render — percobaan ulang dengan setelan
+  itu berhasil tanpa audio bocor. Durasi maksimal per klip bisa berubah
+  (saat ini 8 detik, dulu 10) — cek batasnya saat merencanakan jumlah klip.
+- **Atribusi kredit tidak bisa dipercaya saat tugas paralel.** Bila dua tugas
+  layanan video berjalan bersamaan, hitungan kredit per tugas dari saldo
+  akhir tidak bisa dipercaya (pengeluaran tugas sebelah ikut terhitung) —
+  pakai total gabungan dari saldo awal–akhir.
+- **Verifikasi tiap berkas audio TTS sebelum render.** Unduhan berurutan dari
+  studio TTS bisa diam-diam mengambil audio adegan sebelumnya (kasus nyata:
+  berkas adegan 3 duplikat byte-identik adegan 2) — sebelum render, cek tiap
+  berkas berbeda (hash/ukuran) dan transkripnya cocok dengan naskah adegan
+  itu.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -215,7 +272,10 @@ sesuaikan dengan penggunanya sendiri.
   atau kodenya tidak berlaku.
 - **Aplikasi statis tidak menyimpan keadaan.** Di aplikasi client-only,
   antrean/data hanya hidup di sesi halaman dan hilang saat halaman ditutup;
-  keadaan permanen butuh penyimpanan server.
+  keadaan permanen butuh penyimpanan server. Perintah yang diketik di
+  halaman statis juga tidak sampai ke agen tanpa jembatan — butuh kotak
+  masuk di server yang dibaca agen secara berkala, lalu status asli ditulis
+  balik.
 - **Batasan alat GitHub**: aplikasi/integrasi GitHub pada umumnya tidak bisa
   membuat repositori baru dan tidak bisa menulis berkas workflow (ditolak
   403) — pemilik akun membuat repo kosongnya sendiri, dan berkas workflow
@@ -259,6 +319,20 @@ sesuaikan dengan penggunanya sendiri.
   agen/model kehabisan kuota atau pekerjaannya terlalu berat, alihkan
   eksekusinya ke model lain yang tersedia — tetap satu eksekutor dalam
   satu waktu, dan agen utama tetap memeriksa hasilnya sebelum melapor.
+- **Aplikasi wadah WebView multi-akun: login, unduhan, dan izin punya
+  jebakannya sendiri.** Login Google di dalam WebView sering ditolak
+  sebagai browser tidak aman — samarkan user-agent menjadi Chrome dan
+  sediakan popup OAuth asli (multi-window) atau tombol "buka di browser"
+  sebagai jalan darurat. Unduhan blob/data: pengelola unduh bawaan tidak
+  menangani URL blob — tangkap lewat jembatan JS, dan bila blob dibuat di
+  konteks lain (iframe/worker) sehingga tidak bisa dibaca, rekam URL sumber
+  asli dari lalu lintas halaman lalu unduh dari URL itu; fallback ke gambar
+  dominan di halaman hanya bila tepat satu kandidat yang jelas, kalau ragu
+  gagalkan dengan pesan yang jelas daripada menyimpan gambar yang salah.
+  Izin: di Android modern izin berbahaya tidak bisa diminta saat install —
+  minta lewat onboarding saat pertama dibuka plus halaman pengaturan izin,
+  dan WebView harus mengimplementasikan permintaan izin situs
+  (mikrofon/kamera) atau permintaan itu ditolak diam-diam.
 
 ---
 
@@ -266,4 +340,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 3 Desember 2026.*
+*Diperbarui: 4 Desember 2026.*
