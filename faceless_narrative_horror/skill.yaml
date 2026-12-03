@@ -1,0 +1,22 @@
+name: faceless_narrative_horror
+title: Faceless Narrative Horror
+description: Make a short faceless narrative horror video with one continuous single voice narration, still images and no Flow dialogue or audio.
+category: Media
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - chunk_handoff finding 6 faceless narrative horror pivot 2026-12-02T12:04-12:27 WIB
+  - chunk_handoff finding 5 Flow Veo audio failures 2026-12-02T10:24-11:13 WIB
+  - chunk_handoff horror pilot 2026-12-02T12:12-12:27 WIB 6 images 79.6s single voice
+  - MEMORY.md faceless narrative horror pilot standing rule
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: At least two faceless narrative videos completed under the skill with 0 Flow credits spent on dialogue or audio, a single voice file verified from the file, and no delivery report corrected for a premature completion claim.
+    window_days: 30
+  needs_review: false
+  rationale: 'Veo dialogue and multi voice narration failed repeatedly in this window: Timbangan Embah visual work succeeded but audio failed systematically with invented repeated dialogue and failed audio generation, net 60 credits spent and 80 refunded to balance 876, and the two voice VO was judged strange by the user. The adopted pivot is faceless narrative horror, audio first with one continuous single voice, still images at 0 credits and no faces. The pilot executed cleanly under that recipe with 6 images and a 79.6 second single voice file. No existing managed skill covers it: skill_search found no faceless skill, google_flow_director is unmanaged and does not forbid Veo dialogue or require a single voice, and the two managed skills are inside their measurement windows. This new managed skill codifies the pivot and embeds the verify from the file rule that addresses the repeated premature completion claims in the same window.'
+  review_after: 2027-01-01T12:52:41.493777+00:00
+  reviewed_at: 2026-12-02T12:52:41.493777+00:00
+  run_id: sirun_6c01d5a3ecd34904941a5556b12a0126
