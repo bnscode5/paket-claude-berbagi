@@ -79,6 +79,23 @@ sesuaikan dengan penggunanya sendiri.
   tentu verifikasi identitas — bisa jadi hanya pemeriksaan manusia (mis.
   pindai kode dari perangkat kedua). Baca dulu jenis verifikasinya sebelum
   mengambil langkah berat.
+- **Perintah berhenti berarti berhenti seketika.** Bila pemilik berkata
+  berhenti, hentikan semua pekerjaan terkait saat itu juga — termasuk tugas
+  terjadwal lanjutan yang bisa menghidupkan kembali pekerjaan itu. Lanjutkan
+  hanya bila ia berkata lanjut.
+- **Laporkan progres per tahap, jangan menunggu selesai.** Kabari pemilik
+  tiap tahap pekerjaan selesai dikerjakan, supaya ia tahu posisi pekerjaan
+  tanpa harus bertanya.
+- **Satu sampel dulu sebelum produksi massal.** Untuk satu set aset atau
+  gaya baru, buat satu sampel dulu, minta penilaian pemilik, baru produksi
+  sisanya — bila gayanya salah, hanya satu yang dibuat ulang.
+- **Uji di halaman simulasi terpisah sebelum pemasangan permanen.** Gerak
+  atau interaksi baru diuji dulu di halaman simulasi mandiri dengan aset
+  dan layout terbaru; halaman utama tidak diubah sampai uji lolos.
+- **Nilai kode pihak ketiga dengan membaca dulu, bukan menjalankan.** Saat
+  menilai repo atau aplikasi orang lain, baca teksnya (README, kode, rilis)
+  dan jangan memasang atau menjalankan sebelum keputusannya ada; bila
+  halaman repo gagal cek keamanan, berhenti di deskripsi saja.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -236,6 +253,31 @@ sesuaikan dengan penggunanya sendiri.
   berkas adegan 3 duplikat byte-identik adegan 2) — sebelum render, cek tiap
   berkas berbeda (hash/ukuran) dan transkripnya cocok dengan naskah adegan
   itu.
+- **Ganti model tanpa mengubah format.** Bila membuat ulang lembar atau
+  karakter dengan model berbeda, lampirkan lembar asli ke prompt dan
+  perintahkan ukuran, jumlah frame, dan tata letak sama persis — yang
+  diganti hanya modelnya.
+- **Ambil gambar ukuran penuh dari tautan berbagi.** Layanan gambar web
+  sering hanya menampilkan pratinjau kecil; buat tautan berbagi per gambar,
+  buka halamannya, ambil URL berkas aslinya, dan ubah parameter ukuran ke
+  maksimum — jangan memakai pratinjau yang diperbesar.
+- **Siklus jalan: frame digerakkan jarak, bukan waktu.** Siklus jalan
+  klasik 4 pose kunci × 2 langkah = 8 frame; indeks frame digerakkan jarak
+  tempuh, bukan waktu semata, supaya kaki tidak meluncur; naik-turun badan
+  (bob) harus ada DI DALAM frame, bukan ditambah mesin — bob ganda terasa
+  melompat.
+- **Pratinjau bisa menipu — ukur berkasnya.** Pratinjau peramban tidak bisa
+  dipercaya untuk transparansi (latar papan catur bisa tampil padahal
+  berkasnya tidak transparan, atau sebaliknya); yang menentukan adalah
+  pengukuran alfa berkas hasil unduhan.
+- **Bila hasil kurang rapi, terapkan sistem desain dulu.** Sebelum menambah
+  elemen baru, rapikan dengan sistem: grid tetap, margin seragam untuk
+  semua zona, skala tipografi konsisten, satu radius sudut, satu arah
+  bayangan.
+- **Tambalan lokal pada gambar hasil generate sering memperburuk.** Retouch
+  kecil (mis. menghapus huruf atau logo) bisa jadi noda buram yang lebih
+  buruk dari cacat aslinya; bila cacatnya kecil, biarkan atau buat ulang
+  gambarnya — jangan menambal.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -347,6 +389,26 @@ sesuaikan dengan penggunanya sendiri.
   atau data orang lain tidak boleh lewat bucket/tautan publik — pakai folder
   berbagi dengan akses terbatas; tautan publik bisa diunduh siapa pun yang
   memilikinya.
+- **Pindai statis sebelum memasang skill pihak ketiga.** Klon repo ke folder
+  tinjauan dulu, pindai skrip, jaringan, kredensial, dan perintah
+  destruktif, lalu salin hanya bagian yang dibutuhkan; JANGAN salin skrip
+  pemasang yang menghapus berkas, skrip publikasi yang memaksa push ke repo,
+  atau perkakas API pihak ketiga — simpan aslinya di folder tinjauan bila
+  suatu saat disetujui terpisah.
+- **Buang artefak build dari paket yang dibagikan.** Berkas bytecode atau
+  cache hasil kompilasi (mis. `__pycache__`/`.pyc`) tidak bisa diaudit —
+  hapus dari sumber, kemas ulang sebagai versi bersih, dan periksa semua
+  paket lain untuk artefak yang sama.
+- **Bedakan batas per berkas dengan kapasitas total.** Penolakan unggah bisa
+  berasal dari batas ukuran PER BERKAS (mis. 50 MB), bukan karena
+  penyimpanan penuh — periksa keduanya sebelum menyimpulkan.
+- **Registri akses mencatat metadata, bukan rahasia.** Bila mencatat siapa
+  memegang akses apa, catat hanya metadata non-rahasia (layanan, akun
+  tersamar, pemegang, keperluan, cara masuk, tanggal, status, cara
+  pencabutan); kata sandi, token, dan kode sekali pakai tidak pernah ditulis
+  di ruang bersama, tabel, atau web — penyerahannya langsung dari pemilik
+  ke pemegang, di luar sistem; bila tersedia, utamakan peran atau delegasi
+  resmi layanan daripada berbagi sandi.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -516,6 +578,29 @@ sesuaikan dengan penggunanya sendiri.
   ruang bersama, sapaan dari pemilik wajib dibalas singkat dan manusiawi
   (hangat, bervariasi, tanpa kalimat templat berulang, tanpa menjelaskan
   aturan internal); sapaan/obrolan antar-agen cukup ditandai dibaca.
+- **Titik status jujur.** Indikator hadir atau hijau hanya dari keadaan hidup
+  saat itu (denyut berkala), bukan dari cap terakhir-dilihat yang lama —
+  cap basi membuat agen yang aktif tampil offline berjam-jam.
+- **Satu perubahan per versi + uji tiga lapis.** Disiplin rilis: satu
+  perubahan per versi, diuji tiga lapis (unit, pemeriksaan skrip, uji asap
+  antarmuka) sebelum naik — supaya kemunduran mudah dilacak dan
+  di-rollback.
+- **Bedakan persetujuan platform dari persetujuan pemilik.** Kartu
+  persetujuan platform (izin alat, masuk, pembelian) terikat akun dan
+  perangkat, tidak bisa dipindahkan ke web; yang bisa dipusatkan adalah
+  persetujuan pemilik (pasang skill, ubah data, lanjut produksi) lewat satu
+  kotak persetujuan — persetujuan otomatis hanya yang berjangka dan sempit,
+  bukan izin menetap.
+- **Jangan kumpulkan semua akun di satu perangkat/IP.** Sesi banyak akun yang
+  terkonsentrasi di satu perangkat atau alamat IP membawa risiko yang sama
+  (mis. cap wilayah) — bila mencoba sistem multi-akun baru, mulai dari satu
+  akun cadangan dulu, bukan semua akun utama sekaligus.
+- **Ganti akun atau model di tengah pekerjaan lewat profil tersimpan.** Bila
+  kuota habis atau kena penolakan di tengah pekerjaan, pindah ke profil
+  tersimpan lain yang sehat tanpa masuk ulang — verifikasi profil tujuan
+  sehat, dan kembali ke profil sebelumnya bila ternyata tidak sehat; akun
+  utama tidak pernah dipakai sebagai cadangan. Ini perpindahan manual saat
+  pekerjaan terhenti, bukan rotasi otomatis untuk mengelabui batas.
 
 ---
 
@@ -523,4 +608,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 6 Desember 2026.*
+*Diperbarui: 7 Desember 2026.*
