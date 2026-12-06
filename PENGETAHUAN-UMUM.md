@@ -257,10 +257,15 @@ sesuaikan dengan penggunanya sendiri.
   karakter dengan model berbeda, lampirkan lembar asli ke prompt dan
   perintahkan ukuran, jumlah frame, dan tata letak sama persis — yang
   diganti hanya modelnya.
-- **Ambil gambar ukuran penuh dari tautan berbagi.** Layanan gambar web
-  sering hanya menampilkan pratinjau kecil; buat tautan berbagi per gambar,
-  buka halamannya, ambil URL berkas aslinya, dan ubah parameter ukuran ke
-  maksimum — jangan memakai pratinjau yang diperbesar.
+- **Ambil gambar ukuran penuh dari tautan berbagi — dan verifikasi jalurnya
+  masih berfungsi.** Layanan gambar web sering hanya menampilkan pratinjau
+  kecil; coba buat tautan berbagi per gambar, buka halamannya, dan ambil URL
+  berkas aslinya dengan parameter ukuran maksimum — jangan memakai pratinjau
+  yang diperbesar. Catatan: jalur ini bisa berhenti berfungsi bila layanan
+  mengubah penyajiannya (kasus nyata: gambar hasil generate berubah disajikan
+  sebagai blob sementara sehingga tidak ada URL berkas yang bisa ditarik) —
+  bila halaman bagi tidak lagi menghasilkan URL berkas, unduh manual dari
+  layanan itu dan jangan memaksa jalur yang sudah mati.
 - **Siklus jalan: frame digerakkan jarak, bukan waktu.** Siklus jalan
   klasik 4 pose kunci × 2 langkah = 8 frame; indeks frame digerakkan jarak
   tempuh, bukan waktu semata, supaya kaki tidak meluncur; naik-turun badan
