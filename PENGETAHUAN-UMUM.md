@@ -96,6 +96,22 @@ sesuaikan dengan penggunanya sendiri.
   menilai repo atau aplikasi orang lain, baca teksnya (README, kode, rilis)
   dan jangan memasang atau menjalankan sebelum keputusannya ada; bila
   halaman repo gagal cek keamanan, berhenti di deskripsi saja.
+- **Kirim berkas perbaikan dengan nama berkas baru.** Aplikasi chat bisa
+  menampilkan lampiran lama yang tersimpan (cache) bila namanya sama —
+  perbaikan yang dikirim dengan nama lama tampak seperti versi lama.
+- **Bila iterasi perbaikan makin memburuk, hentikan.** Kembali ke acuan
+  terakhir yang disetujui pemilik dan jangan lanjutkan iterasi tanpa
+  diminta — perbaikan yang diteruskan saat arahnya sudah salah hanya
+  menambah kebingungan.
+- **Versi yang disetujui disimpan aman dan tidak pernah ditimpa.** Simpan di
+  folder tersimpan; perbaikan berikutnya memakai nama berkas baru. Bila
+  versi yang disetujui tertimpa, rekonstruksi dari ukuran render itu.
+- **Inventaris dibuat dari pengecekan berkas di disk, bukan dari ingatan.**
+  Katalog aset (nama, ukuran, status kunci, lokasi) disusun dengan memeriksa
+  berkas yang benar-benar ada — ingatan soal berkas sering meleset.
+- **Cek zona waktu tugas terjadwal.** Tugas bisa tereksekusi di zona waktu
+  yang salah sehingga laporannya terlambat berjam-jam — cocokkan zona waktu
+  jadwal dengan zona waktu pemilik sebelum mengandalkan jadwal itu.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -283,6 +299,43 @@ sesuaikan dengan penggunanya sendiri.
   kecil (mis. menghapus huruf atau logo) bisa jadi noda buram yang lebih
   buruk dari cacat aslinya; bila cacatnya kecil, biarkan atau buat ulang
   gambarnya — jangan menambal.
+- **Pecah lembar panjang bila layanan gambar tidak bisa menanganinya.**
+  Bila layanan menolak lembar 8 frame yang panjang, pecah jadi dua lembar
+  4 frame (urutan pose sama di kedua potongan), generate per potongan, lalu
+  sambung kembali menjadi lembar utuh sebelum diproses.
+- **Arah berlawanan bisa dibuat dengan cermin horizontal.** Bila satu arah
+  sudah ada, arah sebaliknya bisa dicerminkan secara lokal — hemat satu
+  generate; catatannya, detail asimetris (mis. lencana) ikut berpindah
+  sisi, yang biasanya tidak kentara.
+- **Selaraskan satu titik jangkar di semua frame.** Bila generator menggambar
+  ulang properti (mis. kursi) di tiap frame, posisinya bisa bergeser
+  antarframe — selaraskan satu titik jangkar (mis. sandaran kursi) di semua
+  frame supaya karakter tidak bergeser.
+- **Cek arah hadap sprite sebelum menempatkan di adegan.** Arah hadap harus
+  cocok dengan posisinya: tampak depan untuk sisi jauh, tampak punggung
+  untuk sisi dekat, semuanya menghadap ke pusat adegan — cek sebelum
+  mengirim, bukan sesudah.
+- **Jalur diagonal di denah berdinding butuh koridor diagonal yang bersih.**
+  Jalur yang benar secara angka tetap bisa menembus tembok bila denahnya
+  tidak punya koridor diagonal — uji dengan simulasi visual (render titik
+  jalur ke denah), dan pertimbangkan denah terbuka (furnitur sebagai zona,
+  tanpa dinding/pintu interior) bila karakter harus bebas berjalan.
+- **Bila hasil potong otomatis berbeda dari potongan pemilik, hentikan
+  pemotongan otomatis.** Pemilik memasok lembarnya sendiri dan agen hanya
+  menggabung bila diminta — jangan memaksakan alur otomatis yang hasilnya
+  menyimpang.
+- **Gambar gabungan vs layer terpisah: pilih sesuai frekuensi berubah.**
+  Satu gambar gabungan (karakter + meja + barang) lebih sederhana — satu
+  gambar, tanpa masalah urutan lapis — tetapi mengganti satu barang berarti
+  menggambar ulang seluruh gambar. Pisahkan per barang bila barang itu
+  sering berubah.
+- **Mesin generate sendiri tidak cocok untuk edit bedah pada aset terkunci.**
+  Ia menggambar ulang seluruh figur (pose bergeser, latar jadi putih) —
+  pakai jalur generate asli untuk aset terkunci; mesin sendiri hanya untuk
+  pratinjau cepat.
+- **Pratinjau lokal tidak bisa dibuka peramban cloud.** Server lokal
+  (loopback) tidak terjangkau peramban cloud — kirim satu berkas mandiri
+  (HTML + aset tertanam) supaya bisa dibuka di mana saja.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -414,6 +467,12 @@ sesuaikan dengan penggunanya sendiri.
   di ruang bersama, tabel, atau web — penyerahannya langsung dari pemilik
   ke pemegang, di luar sistem; bila tersedia, utamakan peran atau delegasi
   resmi layanan daripada berbagi sandi.
+- **Berkas mandiri besar tidak bisa lewat push API/konektor.** Berkas di
+  atas ~10 MB gagal dengan galat ukuran permintaan (413) — unggah lewat
+  antarmuka web repo; hosting statis lalu menayangkannya otomatis.
+- **Bila satu konektor punya beberapa akun, sebutkan akun yang tepat secara
+  eksplisit.** Akun default bisa mendapat 404 untuk repo milik akun lain —
+  jangan andalkan akun default bila ada lebih dari satu akun terhubung.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -434,7 +493,9 @@ sesuaikan dengan penggunanya sendiri.
 - **Kuota model berbayar tidak selalu terlihat di panel pemakaian** (mis.
   kuota gambar bisa habis tanpa indikator, hanya muncul sebagai penolakan
   permintaan) — perlakukan penolakan beruntun sebagai sinyal kuota, bukan
-  sebagai kesalahan berkas.
+  sebagai kesalahan berkas. Kuota gambar adalah sub-limit terpisah dari
+  kuota teks: mengganti model agen tidak menghematnya — yang menghemat
+  adalah lebih sedikit generate, perbaikan kode, atau menunggu isi ulang.
 - **Jangan mengotomatiskan rotasi akun untuk mengelabui batas pemakaian.**
   Kebijakan layanan umumnya melarang rotasi/switching akun otomatis;
   ganti akun manual lewat alur sign-in resmi saja, dan jangan pernah
@@ -606,6 +667,42 @@ sesuaikan dengan penggunanya sendiri.
   sehat, dan kembali ke profil sebelumnya bila ternyata tidak sehat; akun
   utama tidak pernah dipakai sebagai cadangan. Ini perpindahan manual saat
   pekerjaan terhenti, bukan rotasi otomatis untuk mengelabui batas.
+- **Sesuaikan tier model dengan tugas.** Tier tinggi membakar kuota lebih
+  cepat per panggilan — pakai tier ringan untuk tugas mikro (baca singkat,
+  cek kecil), tier sedang untuk kerja rutin, dan tier tinggi hanya untuk
+  kerja yang benar-benar berat (penalaran/generate kompleks). Pengeluaran
+  terbesar biasanya generate gambar ditambah pengulangan setelah galat
+  server.
+- **Galat kapasitas (503) sering lolos dengan jeda lalu satu kali ulang.**
+  Bila server menjawab kapasitas tidak tersedia, jeda ±60 detik lalu ulang
+  sekali — biasanya lolos. Jangan membanjiri ulang saat server penuh;
+  bila ulang kedua tetap gagal, berhenti dan laporkan.
+- **Bila pekerjaan gagal atau berhenti karena kuota, konfirmasi dulu ke
+  pemilik.** Jangan diam-diam lanjut ke akun lain atau berhenti begitu
+  saja — pemilik yang memutuskan.
+- **Verifikasi token login tersimpan sesudah login OAuth.** Di lingkungan
+  tanpa keyring OS, token login pertama bisa tidak tersimpan — pasang
+  keyring alternatif atau verifikasi token tersimpan sebelum mengandalkan
+  login itu.
+- **Izin sempit yang disetujui duluan, bukan izin bebas.** Agen bisa jalan
+  tanpa menunggu konfirmasi tiap langkah lewat izin sempit yang disetujui
+  duluan per agen/divisi: otomatis untuk aksi rutin rendah risiko
+  (perbarui status tugas sendiri, lapor hasil, pasang paket yang hash-nya
+  cocok katalog resmi); tetap satu ketuk pemilik untuk aksi berisiko
+  (hapus data, kirim ke luar, ubah tugas agen lain, bagi token, belanja).
+- **Perintah dari kanal resmi pemilik sah seperti perintah chat.** Perintah
+  pasang dari menu web pemilik adalah perintah resmi — jangan ditahan bila
+  paketnya terverifikasi cocok dengan katalog.
+- **Jangan longgarkan aturan akses jadi terbuka demi kenyamanan kirim
+  berkas.** Caranya: agen meminta tautan unggah berjangka ke foldernya
+  sendiri (batas ukuran/jenis, hidup singkat), unggah langsung, dan sistem
+  hanya menyimpan metadata — aturan akses tetap ketat.
+- **Upsert gabungan bisa gagal bila baris-barisnya punya kunci berbeda.**
+  Kirim per baris terpisah; dan jangan andalkan stempel waktu otomatis bila
+  tabel tidak punya trigger-nya — perbarui stempel secara eksplisit.
+- **Hitung isi penyimpanan per subfolder.** Daftar folder induk bisa hanya
+  mengembalikan entri folder tanpa metadata sehingga total teremehkan —
+  daftarkan tiap subfolder secara terpisah.
 
 ---
 
