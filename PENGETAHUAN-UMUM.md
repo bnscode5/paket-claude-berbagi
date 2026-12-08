@@ -112,6 +112,14 @@ sesuaikan dengan penggunanya sendiri.
 - **Cek zona waktu tugas terjadwal.** Tugas bisa tereksekusi di zona waktu
   yang salah sehingga laporannya terlambat berjam-jam — cocokkan zona waktu
   jadwal dengan zona waktu pemilik sebelum mengandalkan jadwal itu.
+- **Persetujuan yang dijawab setelah prosesnya mati tidak menjalankan
+  apa-apa.** Bila kartu persetujuan baru dijawab sesudah proses berhenti
+  (mis. runtime restart), perintah harus dijalankan ulang dan meminta
+  persetujuan baru — lalu hasilnya diverifikasi dari keadaan sebenarnya,
+  bukan dari kartu lama.
+- **"Diskusi dulu" berarti jangan menerapkan apa pun.** Rancangan yang baru
+  dibicarakan belum jadi keputusan; berhenti di diskusi sampai pemilik
+  memutuskan, terutama untuk sistem yang menyentuh kuota atau keamanan.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -336,6 +344,39 @@ sesuaikan dengan penggunanya sendiri.
 - **Pratinjau lokal tidak bisa dibuka peramban cloud.** Server lokal
   (loopback) tidak terjangkau peramban cloud — kirim satu berkas mandiri
   (HTML + aset tertanam) supaya bisa dibuka di mana saja.
+- **Verifikasi halaman HTML tanpa tangkapan peramban headless.** Bila
+  peramban headless tidak bisa jalan di mesin kerja, verifikasi lewat
+  komposit piksel eksak (koordinat dan aset yang sama dengan kode) plus uji
+  logika di Node dengan stub DOM/canvas yang merekam panggilan gambar —
+  dan jujur menyebutnya bukan tangkapan layar; uji visual akhir tetap
+  membuka halaman live di peramban.
+- **Nama berkas sprite bisa terbalik arah.** Berkas berlabel arah timur
+  bisa saja visualnya menghadap barat — verifikasi frame pertama tiap strip
+  secara visual, dan perbaiki pemetaan arah di kode, bukan mengganti nama
+  atau aset yang sudah terkunci.
+- **Skala kursi kosong dan sprite duduk harus selaras.** Jaga rasio aspek
+  asli kursi (jangan dijepit menyamping) dan samakan ukuran kepala jalan
+  vs duduk, atau akan ada lompat skala saat karakter duduk; transisi
+  singkat tiba/berdiri sebelum duduk dan sesudah bangun membuat geraknya
+  tidak patah.
+- **Gerak isometrik: rute L 2:1, urut kedalaman, batas poligon.** Rute
+  diagonal mengikuti sumbu dimetrik (kemiringan 0,5), bukan zigzag segmen
+  kecil; urutan gambar dipilah garis pembagi meja (karakter di belakang
+  meja tertutup meja); gerak bebas dibatasi poligon lantai plus blok
+  furnitur dengan geser-tepi, bukan hanya tepi kanvas.
+- **Pintu modular berlapis.** Cangkang ruangan dibuat tanpa pintu (lantai
+  menyambung), kusen dan kaca jadi mask di lapisan paling atas, daun pintu
+  bergeser membuka saat karakter dekat ambang — dan alur otomatis menunggu
+  pintu terbuka penuh sebelum karakter berjalan melewatinya.
+- **Versi ruangan yang disetujui disimpan sebagai master.** Simpan folder
+  master plus arsipnya; ruangan baru dibuat dengan menyalin master, bukan
+  mengedit master itu sendiri.
+- **TTS di GPU awan: nilai di kloning/desain, bukan kecepatan klip
+  pendek.** Backend TTS di sesi GPU awan yang dijangkau terowongan lokal
+  bisa lebih lambat dari durasi audionya untuk klip pendek; keunggulannya
+  desain suara, kloning, dan otomasi API. Sesi GPU yang mati berarti
+  backend dan terowongan harus dinyalakan ulang sebelum dipakai lagi, dan
+  koneksi lokal perlu dikecualikan dari proxy lingkungan.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -473,6 +514,20 @@ sesuaikan dengan penggunanya sendiri.
 - **Bila satu konektor punya beberapa akun, sebutkan akun yang tepat secara
   eksplisit.** Akun default bisa mendapat 404 untuk repo milik akun lain —
   jangan andalkan akun default bila ada lebih dari satu akun terhubung.
+- **Unggah langsung ke folder tujuan; timpa jalur yang sama.** Mengganti
+  situs statis paling cepat dengan menimpa berkas pada jalur yang persis
+  sama (tanpa langkah hapus). Unggah-lalu-pindah meninggalkan duplikat dan
+  commit hapus yang membingungkan, dan jangan menghapus folder aset utuh
+  setelah berkas baru masuk ke dalamnya.
+- **Verifikasi root DAN aset live.** Konfigurasi hosting lama bisa hanya
+  men-deploy berkas indeks sehingga halaman utama 200 tetapi semua aset
+  gambar 404 — periksa asetnya juga, bukan root saja.
+- **Layanan gratis untuk uji coba: verifikasi batas nyatanya.** Paket
+  gratis VPS/sandbox perlu dicek batas terukurnya (RAM, CPU, disk, jeda
+  otomatis saat idle, retensi berkas, syarat kartu) sebelum dipakai;
+  alokasi port baru bisa butuh restart server dan proses web dijalankan
+  ulang sesudahnya. Pakai untuk uji aset/aplikasi percobaan, bukan aplikasi
+  utama.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -703,6 +758,25 @@ sesuaikan dengan penggunanya sendiri.
 - **Hitung isi penyimpanan per subfolder.** Daftar folder induk bisa hanya
   mengembalikan entri folder tanpa metadata sehingga total teremehkan —
   daftarkan tiap subfolder secara terpisah.
+- **Sesi model yang terputus dilanjutkan, bukan diulang dari nol.**
+  Lanjutkan sesi yang sama dengan brief ketat: jangan ukur ulang, hanya
+  tulis berkas hasil dari hitungan yang sudah ada, tandai angka yang tidak
+  diingat pasti sebagai perkiraan — lalu koordinator memverifikasi bagian
+  kuncinya sendiri. Jauh lebih hemat kuota daripada sesi baru.
+- **Agen diam belum tentu mati.** Bisa pesan tidak sampai, hook mati/belum
+  aktif, sengaja diam, kuota habis, tugas macet, atau memang nonaktif —
+  diagnosa dari cap terakhir-terlihat, tanda dibaca, serta status tugas
+  dan kuota sebelum menyimpulkan.
+- **Wadah WebView tidak membuat agen tetap bekerja.** Ia hanya berguna
+  mengecek sesi login masih hidup; proses latar bisa dibekukan dan sesi
+  kedaluwarsa. Agen hidup dari hook/tugas terjadwal di mesinnya masing-
+  masing, bukan dari aplikasi di ponsel pemilik.
+- **Visual status agen jangan membakar kuota.** Karakter yang bicara,
+  mengetik, atau berpindah ruangan tidak boleh membuat agen berpikir
+  terus-menerus: agen hanya dibangunkan saat ada tugas atau pesan baru
+  untuk menulis status singkat, halaman visual menerjemahkan status itu
+  menjadi gerakan, dan tugas terjadwal hanya untuk bersih-bersih serta
+  cek offline.
 
 ---
 
@@ -710,4 +784,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 7 Desember 2026.*
+*Diperbarui: 9 Desember 2026.*
