@@ -120,6 +120,14 @@ sesuaikan dengan penggunanya sendiri.
 - **"Diskusi dulu" berarti jangan menerapkan apa pun.** Rancangan yang baru
   dibicarakan belum jadi keputusan; berhenti di diskusi sampai pemilik
   memutuskan, terutama untuk sistem yang menyentuh kuota atau keamanan.
+- **Snapshot status bisa basi — jangan sajikan sebagai data live.** Dashboard,
+  papan pantau, dan laporan status yang diambil beberapa waktu lalu harus
+  dicek ulang ke sumbernya sebelum dilaporkan sebagai keadaan sekarang;
+  sebut waktu pengambilan datanya bila pengecekan ulang tidak bisa dilakukan.
+- **"Gratis" pada bounty/kompetisi harus diverifikasi syarat tersembunyinya.**
+  Periksa biaya masuk (entry fee/model taruhan) dan syarat holding, mint,
+  atau streak sebelum ikut; jangan membayar atau mengaktifkan apa pun hanya
+  untuk mengejar tenggat penilaian.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -377,6 +385,20 @@ sesuaikan dengan penggunanya sendiri.
   desain suara, kloning, dan otomasi API. Sesi GPU yang mati berarti
   backend dan terowongan harus dinyalakan ulang sebelum dipakai lagi, dan
   koneksi lokal perlu dikecualikan dari proxy lingkungan.
+- **Verifikasi kolom pengungkapan AI sebelum menjadwalkan unggahan.** Bila
+  platform pernah melabeli satu unggahan sebagai konten AI, jangan andalkan
+  setelan bawaan untuk unggahan berikutnya: periksa pilihan pengungkapan
+  AI-nya secara eksplisit sesuai keputusan pemilik sebelum dijadwalkan, dan
+  sebutkan pilihan itu di laporan unggahan.
+- **Normalisasi frame pada titik kontak tanah.** Samakan pusat sepatu/kaki
+  di semua frame animasi berdiri supaya posisi karakter tidak bergeser
+  antarframe; bersihkan tepi putih (fringe) sisa latar JPEG pada sprite
+  transparan, dan periksa bayangan serta kaki benar-benar menapak — sprite
+  yang melayang langsung terlihat salah.
+- **Pakai gambar referensi posisi dan aset yang sudah ada dulu.** Layout
+  ruangan bisa diambil dari satu gambar, posisi furnitur/kursi dari gambar
+  referensi kedua, lalu diisi aset animasi yang sudah tersedia — generate
+  aset baru hanya untuk yang benar-benar belum ada.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -528,6 +550,15 @@ sesuaikan dengan penggunanya sendiri.
   alokasi port baru bisa butuh restart server dan proses web dijalankan
   ulang sesudahnya. Pakai untuk uji aset/aplikasi percobaan, bukan aplikasi
   utama.
+- **Aplikasi biner tanpa kode sumber tidak bisa diaudit.** Repo yang hanya
+  berisi README/gambar dengan APK manual tidak memberi cara memeriksa
+  perilaku sesi/cookie-nya — jangan pasang untuk akun kerja; cukup catat
+  sebagai referensi.
+- **Satu server bisa menampung beberapa aplikasi lewat subjalur.** Aplikasi
+  tambahan bisa ditaruh di subjalur (subpath) pada server/port yang sama
+  tanpa slot baru, dengan backend yang sama seperti versi hosting statisnya
+  dan hosting lama dipertahankan sebagai cadangan; ingat proses web di VPS
+  gratis umumnya perlu dinyalakan ulang manual sesudah server restart.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -777,6 +808,10 @@ sesuaikan dengan penggunanya sendiri.
   untuk menulis status singkat, halaman visual menerjemahkan status itu
   menjadi gerakan, dan tugas terjadwal hanya untuk bersih-bersih serta
   cek offline.
+- **Hook tidak menjaga akun idle tetap bangun.** Hook pesan dan cron uji
+  berkala tidak menggantikan login web sesekali: agen yang lama idle bisa
+  tetap perlu masuk lewat web agar aktif lagi, dan balasan yang muncul
+  karena pemilik membuka aplikasi agen tidak membuktikan hook-nya bekerja.
 
 ---
 
@@ -784,4 +819,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 9 Desember 2026.*
+*Diperbarui: 10 Desember 2026.*
