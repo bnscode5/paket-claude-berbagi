@@ -400,6 +400,32 @@ sesuaikan dengan penggunanya sendiri.
   referensi kedua, lalu diisi aset animasi yang sudah tersedia — generate
   aset baru hanya untuk yang benar-benar belum ada.
 
+- **Views kecil belum tentu sanksi platform.** Bila video pendek baru hanya
+  mendapat sedikit penayangan dan belum masuk umpan rekomendasi, sementara
+  video lama masih direkomendasikan dan dasbor kreator tidak menunjukkan
+  pembatasan, teguran, klaim, atau notifikasi kebijakan, laporkan pola
+  distribusinya apa adanya — jangan menyebutnya shadow ban atau sanksi.
+  Waspadai juga format templat yang terasa generik/repetitif.
+- **Jangan haluskan transisi sprite dengan blending antarframe.** Campuran
+  dua frame (smoothing/blend) terlihat berbayang; perlambat putaran frame
+  asli saja. Audit pula piksel semi-transparan pada sprite: bagian putih
+  bisa tembus pandang bila alfa tengahnya tidak penuh — ukur persentase
+  piksel semi-transparan dan sisakan hanya di tepi antialias.
+- **Collision karakter: kotak kaki vs kotak objek, geser per sumbu.**
+  Gerak bebas yang dikendalikan pengguna perlu tabrakan antara kotak kaki
+  karakter dan kotak objek per ruangan, diselesaikan sumbu X lalu Y supaya
+  karakter meluncur di sepanjang tepi; kotak hasil perkiraan wajib
+  dikalibrasi dari tangkapan visual pemilik, bukan dianggap pas.
+- **Deploy aset baru dengan penanda versi penembus cache.** Tangkapan
+  pemilik bisa menampilkan aset lama dari cache peramban sesudah deploy;
+  naikkan penanda versi pada URL aset supaya versi baru benar-benar dimuat,
+  dan bedakan "aset belum terpasang" dari "cache belum berganti" sebelum
+  memperbaiki ulang.
+- **Sprite sheet tidak terikat web.** Aset sprite 2D yang rapi (strip
+  transparan per aktivitas) bisa dipakai ulang untuk game atau aplikasi
+  Android dengan konversi/atlas yang sesuai — simpan strip sumbernya,
+  jangan hanya hasil gabungan di halaman.
+
 ## 3. Dokumen & buku ajar digital
 
 - **EPUB berisi rumus**: jangan pakai MathML bawaan perender — banyak pembaca
@@ -559,6 +585,13 @@ sesuaikan dengan penggunanya sendiri.
   tanpa slot baru, dengan backend yang sama seperti versi hosting statisnya
   dan hosting lama dipertahankan sebagai cadangan; ingat proses web di VPS
   gratis umumnya perlu dinyalakan ulang manual sesudah server restart.
+
+- **Aplikasi untuk dijual/dibagikan butuh akun per pengguna.** Versi
+  pribadi boleh memakai PIN bersama, tetapi versi yang dipasang orang lain
+  sendiri mensyaratkan autentikasi per pengguna menggantikan PIN bersama,
+  ruang kerja multi-tenant terpisah per pembeli dengan aturan akses baris
+  (RLS) yang ketat, lisensi lewat kanal penjualan, dan token agen milik
+  pembeli sendiri — jangan menjual versi PIN bersama apa adanya.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -813,10 +846,16 @@ sesuaikan dengan penggunanya sendiri.
   tetap perlu masuk lewat web agar aktif lagi, dan balasan yang muncul
   karena pemilik membuka aplikasi agen tidak membuktikan hook-nya bekerja.
 
+- **Status visual agen: kunci jeda (dwell-lock) sebelum berpindah.**
+  Pose/ruangan karakter mengikuti data status yang sudah dimuat (kehadiran,
+  sinyal mengetik, tugas, menunggu, offline) dengan jeda minimum sebelum
+  berpindah tempat dan berjalan dari pintu ke slotnya — tanpa membangunkan
+  agen atau membakar kuota hanya untuk animasi.
+
 ---
 
 *Dokumen ini pengetahuan umum hasil penyaringan. Ia tidak berisi data pribadi
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 10 Desember 2026.*
+*Diperbarui: 11 Desember 2026.*
