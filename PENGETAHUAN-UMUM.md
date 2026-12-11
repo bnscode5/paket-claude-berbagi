@@ -425,6 +425,35 @@ sesuaikan dengan penggunanya sendiri.
   transparan per aktivitas) bisa dipakai ulang untuk game atau aplikasi
   Android dengan konversi/atlas yang sesuai — simpan strip sumbernya,
   jangan hanya hasil gabungan di halaman.
+- **Generator gambar generasi baru bisa mengeluarkan PNG transparan asli.**
+  Uji dulu dengan pengukuran alfa berkas hasil (persentase piksel alfa 0,
+  semi-transparan hanya di tepi, tanpa fringe putih) sebelum membangun
+  pipa penghapusan latar putih — bila transparansinya asli, minta
+  transparan langsung di prompt dan lewati penghapusan latar; sisa alfa
+  sangat rendah di sudut bisa di-threshold. Kemampuan ini tidak selalu
+  terlihat dari label modelnya, jadi buktikan dari berkasnya.
+- **Konsistensi tokoh generatif: batasi gambar per sesi chat.** Untuk set
+  aktivitas satu tokoh, lampirkan strip acuan wajah yang sama di setiap
+  generate dan buat hanya beberapa gambar (mis. 4–6) per sesi chat, lalu
+  ganti sesi baru dengan acuan dilampirkan ulang — sesi yang terlalu
+  panjang membuat wajah/rambut bergeser. Contoh acuan yang dipakai adalah
+  strip tokoh itu sendiri, bukan aset tokoh lain.
+- **Titik keluar aktivitas harus di dalam poligon lantai yang bisa
+  dilalui.** Bila titik keluar sesudah aktivitas (ngopi, mengetik,
+  peregangan, tidur) jatuh di luar area jalan, karakter terkunci dan
+  tidak bisa berjalan lagi. Verifikasi semua titik keluar, tambahkan
+  anti-nyangkut umum, buat masukan gerak pengguna (joystick/tombol arah)
+  membatalkan aktivitas, dan pastikan klik sisa sesudah tombol selesai
+  tidak memulai aktivitas lagi.
+- **Lencana belum terbaca: satu sistem baca bersama.** Bila aplikasi
+  punya dua tampilan percakapan (mis. game dan tab chat), status terbaca
+  harus satu sistem bersama — membuka percakapan di satu tampilan
+  menghilangkan lencana di tampilan lain juga.
+- **Layar pembuka/loading butuh batas keras.** Layar splash/loading harus
+  minggir saat layar masuk (mis. PIN) muncul dan punya batas waktu keras
+  (mis. beberapa detik) supaya tidak pernah menutupi aplikasi selamanya;
+  skala font/UI game kecilkan mengikuti standar platform dan kunci area
+  gulir rel navigasi di atas zona joystick supaya tidak bertabrakan.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -592,6 +621,32 @@ sesuaikan dengan penggunanya sendiri.
   ruang kerja multi-tenant terpisah per pembeli dengan aturan akses baris
   (RLS) yang ketat, lisensi lewat kanal penjualan, dan token agen milik
   pembeli sendiri — jangan menjual versi PIN bersama apa adanya.
+- **Unggah biner lewat web per folder; hapus di web itu lambat.**
+  Pengunggah web repo membuat satu commit per batch folder dan URL unggah
+  langsung per jalur bisa membuat folder baru dari jalurnya; sebaliknya
+  menghapus berkas lewat web adalah satu berkas per commit — karena itu
+  menimpa jalur yang sama jauh lebih cepat daripada hapus-lalu-unggah.
+  Push snapshot konektor tetap khusus teks UTF-8 dengan batas jumlah dan
+  ukuran totalnya.
+- **Build APK Capacitor di server jarak jauh: sinkronkan node_modules.**
+  Berkas pengaturan Gradle Capacitor menunjuk ke `../node_modules/...`,
+  jadi `node_modules` harus ikut tersinkron ke direktori build dan tidak
+  boleh dihapus saat membersihkan direktori itu; build panjang di koneksi
+  SSH yang sering putus dijalankan terlepas (detached) supaya tidak mati
+  bersama sesinya.
+- **Verifikasi paket zip dari isinya, bukan daftar luar.** Kelengkapan
+  arsip sumber dibuktikan dengan mendaftar isi di dalam zip (termasuk
+  berkas build seperti `build.gradle` beserta versi di dalamnya), bukan
+  dari daftar berkas sebelum dikemas — berkas yang tertinggal baru
+  ketahuan dari isi arsipnya.
+- **Unggah presigned: uji CORS dari setiap asal klien.** Tautan unggah
+  bertanda tangan (presigned) ke penyimpanan objek bisa lolos dari satu
+  asal (mis. hosting utama) tetapi gagal diam-diam dari asal lain
+  (hosting cadangan, aplikasi Android) lalu jatuh ke jalur cadangan
+  berbatas kecil. Daftarkan dan uji setiap asal klien yang sah, pastikan
+  asal asing tetap ditolak, dan buktikan dengan unggahan sungguhan di
+  atas batas jalur cadangan dari perangkat pemilik. Kegagalan unggah
+  harus tampil sebagai pesan sebab yang jelas, tidak diam-diam.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -851,6 +906,19 @@ sesuaikan dengan penggunanya sendiri.
   sinyal mengetik, tugas, menunggu, offline) dengan jeda minimum sebelum
   berpindah tempat dan berjalan dari pintu ke slotnya — tanpa membangunkan
   agen atau membakar kuota hanya untuk animasi.
+- **Pisahkan tampilan chat web dan game murni, satu backend.** Bila satu
+  aplikasi memuat dashboard/chat web sekaligus game layar penuh, mode
+  layar penuh yang copot bisa memperlihatkan dashboard lama di belakangnya
+  dan membingungkan. Pisahkan total menjadi dua versi — web chat dan
+  aplikasi game murni — yang berbagi backend yang sama; menu undangan di
+  aplikasi hanya menyediakan teks untuk disalin/diunduh pemilik, tidak
+  memasang apa pun ke akun agen lain.
+- **Kehidupan agen idle: rutinitas tempo tengah, offline tetap tidur.**
+  Agen idle bisa berutinitas antar ruangan lewat pintu dengan jeda
+  beberapa menit supaya terasa hidup tanpa membakar kuota, sedangkan agen
+  offline tetap tidur di kamarnya; undangan pindah ruangan yang diterima
+  dihormati karakter visual bila agen idle, dan penolakan agen harus
+  membatalkannya.
 
 ---
 
@@ -858,4 +926,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 11 Desember 2026.*
+*Diperbarui: 12 Desember 2026.*
