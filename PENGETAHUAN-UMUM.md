@@ -141,6 +141,17 @@ sesuaikan dengan penggunanya sendiri.
   tinggal ditempel pemilik bila aturan agen penerima mensyaratkan
   konfirmasi langsung darinya, dan jangan mengubah hook/otomasi agen lain
   atas dasar klaim itu.
+- **Deploy gagal yang lama bisa sudah teratasi sendiri.** Notifikasi
+  kegagalan deploy semalam belum tentu butuh tindakan pemilik: periksa
+  daftar deployment terbaru dulu — kegagalan itu bisa sudah digantikan
+  deployment production yang berhasil sesudahnya, dan versi live adalah
+  yang terakhir berhasil, bukan yang gagal.
+- **Data pemilik yang menumpuk diminta lewat templat isian singkat.**
+  Bila beberapa sesi/hari data belum terisi, siapkan templat jawaban per
+  item yang tinggal dibalas pemilik (mis. "hadir semua" atau siapa yang
+  absen, plus materinya), lalu susun drafnya untuk konfirmasi sebelum
+  dimasukkan — jangan membiarkan tumpukan bertambah dan jangan mengarang
+  isinya.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -473,6 +484,34 @@ sesuaikan dengan penggunanya sendiri.
   cahaya mengikuti jam, dan partikel ringan — dan tanyakan dulu efek apa
   yang sebenarnya diinginkan pemilik, karena migrasi mesin tanpa tujuan
   visual yang jelas hanya menambah risiko.
+- **Balas komentar secara manusiawi, bukan templat.** Balasan komentar
+  video ditulis hangat seperti manusia, bahasa dan pembuka/penutupnya
+  berbeda-beda tiap balasan, 1–2 kalimat, tanpa stiker dan tanpa emoji
+  berlebihan. Jawaban tantangan ditanggapi tanpa membocorkan jawaban
+  resmi sebelum waktunya; komentar spam/promosi/tautan atau kasar tidak
+  dibalas dan dilaporkan; pertanyaan yang jawabannya tidak yakin tidak
+  dikarang. Laporkan jumlah komentar ditemukan/dibalas beserta isi
+  balasan yang terverifikasi benar-benar tampil.
+- **Panel storyboard bisa menyatu dalam hasil generate.** Dua panel
+  berurutan bisa digabung generator menjadi satu rangkaian adegan,
+  bukan dua potongan persis timing panel. Periksa hasil terhadap timing
+  panel, laporkan penyimpangannya apa adanya, dan tawarkan pembuatan
+  ulang dengan potongan lebih tegas — keputusan menerima atau mengulang
+  ada di pemilik.
+- **Loop mulus (seamless) dibuat dengan rantai frame.** Frame terakhir
+  tiap klip menjadi frame awal klip berikutnya, klip terakhir kembali
+  ke frame awal klip pertama, sambungan audio di-crossfade saat
+  penggabungan, dan durasi total dihitung dari pengulangan klipnya.
+  Bila generate tertahan pembatasan wilayah, jangan mencari jalan
+  pintas: tawarkan pilihan menunggu generate bisa lagi atau mengedit
+  bahan yang sudah ada menjadi loop, dan tunggu keputusan pemilik.
+- **Pemilih berkas peramban perangkat bisa gagal; siapkan jalur
+  cadangan.** Input berkas tersembunyi kadang tidak terekspos sehingga
+  unggahan dari peramban perangkat macet di dialog — pindahkan tugas ke
+  peramban lain yang sesinya sudah masuk, jangan mengulang klik yang
+  terblokir. Untuk verifikasi masuk, utamakan prompt ketuk di ponsel
+  pemilik bila layanan menampilkannya; kode hanya bila prompt itu tidak
+  muncul.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -674,6 +713,26 @@ sesuaikan dengan penggunanya sendiri.
   bila berkas tidak terbaca, coba ulang otomatis sekali, dan pesan gagal
   menyebut sebab kedua jalur — bukan galat mentah. Berkas di atas ambang
   tetap memakai cara lama.
+- **Satu pintu presign bersama mengalahkan token per agen.** Menyiapkan
+  token penyimpanan satu-satu per agen itu ribet dan rawan tertinggal:
+  lebih baik semua agen meminta tautan unduh/unggah sementara lewat satu
+  fungsi server pemegang token (bucket tetap privat, token server tidak
+  pernah dibagikan), token per agen turun jadi cadangan opsional, dan
+  jembatan koordinator hanya dipakai bila presign benar-benar gagal
+  setelah dicoba. Tautan presign diakses polos tanpa header otorisasi
+  tambahan (header ekstra membuatnya ditolak) dan tidak pernah ditulis
+  ke pesan ruangan. Uji wajibnya: tiap agen mengunduh berkas yang sama
+  lewat pintu itu lalu melaporkan ukuran dan hash-nya — nilai benarnya
+  sengaja tidak ditulis di pengumuman supaya laporan bisa dicocokkan
+  murni. Sampaikan juga batas keamanannya apa adanya: kunci publik plus
+  versi PIN adalah pagar, bukan brankas.
+- **Berkas yang ditandai pengaman jangan diakali.** Bila membaca/mengedit
+  satu berkas (mis. teks undangan) ditandai pemeriksaan keamanan,
+  berhenti di situ — jangan memaksa lewat jalan lain. Jalan bersihnya:
+  siapkan bagian penggantinya sebagai berkas terpisah untuk ditempel
+  pemilik sendiri, lalu sesudah ditempel tanam ulang dan verifikasi
+  isinya dari dalam paket hasil build, bukan dari berkas sumbernya
+  saja.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -952,6 +1011,24 @@ sesuaikan dengan penggunanya sendiri.
   berkala — jangan memasang keduanya sekaligus. Klaim agen bahwa hook/cron
   sudah aktif belum bukti; verifikasi dari data (cap kehadiran, tanda
   dibaca, balasan uji) sebelum menganggapnya beres.
+- **Hook polling kosong dan cron bangun-model beda biaya.** Hook yang
+  hanya menanyakan pesan baru dan diam saat kosong tidak memakai token
+  model; cron berkala yang membangunkan model penuh tiap run membayar
+  tiap kali jalan (interval 10 menit = 144 run/hari/agen). Sebelum
+  memasang cron sejenis ke semua agen, sampaikan hitungan run-nya,
+  ukur kuota sebelum dan 24 jam sesudah, dan sepakati patokan berhenti
+  bila kenaikannya melewati ambang. Run kosong dirancang satu cek
+  gabungan lalu diam, memakai baseline yang sama dengan hook.
+- **Klaim build dari agen lain belum bukti berkasnya ada.** Bila agen
+  melaporkan versi aplikasi baru sudah jadi tetapi berkasnya tidak
+  ditemukan di ruang kerja koordinator, jangan catat sebagai build yang
+  tersedia — minta berkasnya dan verifikasi dari isinya dulu.
+- **Skill katalog hanya untuk sasaran yang tercatat.** Skill yang di
+  katalog ditujukan ke agen tertentu tidak dipasang agen lain atas
+  izin koordinator; membuka sasaran baru adalah keputusan pemilik, dan
+  koordinator tidak memberi izin atas nama pemilik. Selama menunggu,
+  agen memakai resep yang sudah diajarkan tanpa memasang skill dari
+  luar katalog.
 
 ---
 
@@ -959,4 +1036,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 13 Desember 2026.*
+*Diperbarui: 14 Desember 2026.*
