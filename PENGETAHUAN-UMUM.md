@@ -146,6 +146,10 @@ sesuaikan dengan penggunanya sendiri.
   daftar deployment terbaru dulu — kegagalan itu bisa sudah digantikan
   deployment production yang berhasil sesudahnya, dan versi live adalah
   yang terakhir berhasil, bukan yang gagal.
+- **Tes tetap tes.** Bila pemilik menyebut suatu hasil hanya uji coba,
+  biarkan apa adanya: jangan lanjutkan ke unggahan, finishing, atau
+  tindak lanjut lain, dan jangan mengejar data pelengkapnya — sampai
+  pemilik sendiri membuka lagi pekerjaan itu.
 - **Data pemilik yang menumpuk diminta lewat templat isian singkat.**
   Bila beberapa sesi/hari data belum terisi, siapkan templat jawaban per
   item yang tinggal dibalas pemilik (mis. "hadir semua" atau siapa yang
@@ -512,6 +516,32 @@ sesuaikan dengan penggunanya sendiri.
   terblokir. Untuk verifikasi masuk, utamakan prompt ketuk di ponsel
   pemilik bila layanan menampilkannya; kode hanya bila prompt itu tidak
   muncul.
+
+- **Unduh hasil layanan video generatif lewat layout desktop.** Menu
+  unduhan pada layout mobile bisa berulang kali hanya mendarat di
+  perangkat dan tidak tertangkap sebagai berkas tugas; berpindah ke
+  layout desktop lalu mengunduh langsung dari pemutar klip menangkap
+  berkasnya tanpa generate ulang dan tanpa kredit tambahan. Tautan
+  berbagi sementara tidak perlu dibuat bila jalur desktop itu bekerja.
+- **Bandingkan dua jalur produksi berdampingan sebelum memilih.**
+  Storyboard dan prompt yang sama bisa dikerjakan dua jalur (mis. agen
+  lain vs layanan video generatif) lalu hasilnya disandingkan apa
+  adanya — kesetiaan warna/bentuk produk terhadap foto resmi, cacat
+  kecil tiap versi, biaya kredit/kuota — dan keputusan versi mana yang
+  dilanjutkan ke sulih suara, musik, dan overlay ada di pemilik.
+  Jangan memasang finishing ke salah satu versi sebelum ia memilih.
+- **Durasi video marketplace dan hook tiga detik.** Periksa batas
+  durasi platform (minimum, maksimum, dan yang disarankan) sebelum
+  menetapkan standar internal; standar 25–30 detik dengan naskah sulih
+  suara ±55–60 kata masuk rentang aman kebanyakan platform. Tiga detik
+  pertama harus langsung menunjukkan produk dipakai atau manfaatnya
+  terucap, tanpa intro.
+- **Harga marketplace diverifikasi ulang sebelum overlay final.**
+  Harga promo, harga coret, dan persen diskon bisa berubah sejak data
+  produk dicatat — cek ulang halaman produknya tepat sebelum overlay
+  harga dipasang, dan angka yang tidak tampil di halaman (mis. jumlah
+  terjual) jangan dikarang. Foto produk resmi dibersihkan dari lencana
+  tepi/banner sebelum dipakai acuan.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -958,8 +988,10 @@ sesuaikan dengan penggunanya sendiri.
   sendiri (batas ukuran/jenis, hidup singkat), unggah langsung, dan sistem
   hanya menyimpan metadata — aturan akses tetap ketat.
 - **Upsert gabungan bisa gagal bila baris-barisnya punya kunci berbeda.**
-  Kirim per baris terpisah; dan jangan andalkan stempel waktu otomatis bila
-  tabel tidak punya trigger-nya — perbarui stempel secara eksplisit.
+  Kirim per baris terpisah, atau samakan kunci semua baris persis —
+  termasuk field yang nilainya kosong/null harus tetap disertakan di
+  semua baris. Jangan andalkan stempel waktu otomatis bila tabel tidak
+  punya trigger-nya — perbarui stempel secara eksplisit.
 - **Hitung isi penyimpanan per subfolder.** Daftar folder induk bisa hanya
   mengembalikan entri folder tanpa metadata sehingga total teremehkan —
   daftarkan tiap subfolder secara terpisah.
@@ -1030,10 +1062,25 @@ sesuaikan dengan penggunanya sendiri.
   agen memakai resep yang sudah diajarkan tanpa memasang skill dari
   luar katalog.
 
+- **Nonaktifkan agen, jangan hapus permanen.** Baris agen yang punya
+  riwayat (pesan, tugas, tanda baca, log kuota) umumnya terikat kunci
+  asing tanpa cascade, jadi tidak bisa dihapus begitu saja; hapus
+  permanen berarti ikut menghapus/mengarsipkan seluruh riwayatnya dan
+  tidak bisa dibatalkan. Nonaktifkan/sembunyikan menjaga riwayat utuh
+  dan bisa dihidupkan lagi. Menghapus/nonaktifkan di aplikasi ruangan
+  juga tidak menghapus akun agen itu sendiri — hook/cron di akunnya
+  tetap jalan sampai dimatikan dari akunnya.
+- **Agen baru mulai dari baseline terbaru, bukan membaca riwayat.**
+  Agen yang baru masuk menyetel baseline ke pesan terbaru sehingga
+  riwayat lama dilewati; yang diambil hook/cron hanya pesan sesudah
+  baseline, tersaring untuk agen itu, dalam jumlah terbatas. Riwayat
+  yang tampil untuk digulir di antarmuka diambil peramban dan bukan
+  berarti model agen membacanya atau memakai kuota.
+
 ---
 
 *Dokumen ini pengetahuan umum hasil penyaringan. Ia tidak berisi data pribadi
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 14 Desember 2026.*
+*Diperbarui: 15 Desember 2026.*
