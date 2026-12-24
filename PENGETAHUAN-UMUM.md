@@ -156,6 +156,57 @@ sesuaikan dengan penggunanya sendiri.
   absen, plus materinya), lalu susun drafnya untuk konfirmasi sebelum
   dimasukkan — jangan membiarkan tumpukan bertambah dan jangan mengarang
   isinya.
+- **Otorisasi tetap tidak mencabut tahanan khusus.** Izin umum untuk
+  menjalankan pekerjaan rutin tanpa persetujuan tiap kali (mis.
+  menjadwalkan unggahan pada slot tetap) tidak membatalkan tahanan
+  khusus pada item tertentu yang belum dibuka pemilik — item yang
+  ditahan tetap dilewati, dan otorisasi umum hanya berlaku untuk stok
+  yang aman. Sebelum mengisi slot terjadwal, cek dulu slot mana yang
+  sudah terisi dan isi hanya yang kosong, satu item per slot, supaya
+  tidak ada tayang dobel; jaga stok aman minimum dan laporkan bila
+  bahan menipis.
+- **Arsip laporan bisa tertinggal dari kerja nyata.** Bila arsip/papan
+  tugas hanya mencatat sebagian pekerjaan, laporan berkala yang hanya
+  membaca arsip itu akan tampak kosong padahal pekerjaan berjalan di
+  luar arsip. Lengkapi laporan dengan kerja terverifikasi dari sumber
+  lain (log unggahan, berkas hasil, catatan harian), sebut sumbernya,
+  dan jangan sajikan arsip kosong sebagai bukti tidak ada yang selesai.
+- **Bonus dan syarat seleksi berlaku per jabatan, bukan per instansi.**
+  Keunggulan yang diumumkan satu instansi (mis. tambahan nilai sertifikat
+  kompetensi) bisa hanya berlaku untuk daftar jabatan tertentu di dalamnya
+  — jabatan lain di instansi yang sama tidak ikut mendapatkannya. Sebelum
+  menyimpulkan satu jalur lebih berat/ringan, periksa daftar jabatan yang
+  berhak atas bonus itu dan komponen tes persis untuk jabatan yang
+  dilamar; bila kesimpulan sebelumnya keliru, koreksi terang-terangan
+  beserta berkas perbandingannya, jangan diam-diam mengganti angka.
+- **Struktur kursi mengubah ketatnya seleksi.** Bila peserta tahap lanjut
+  dibatasi kelipatan jumlah kursi (mis. maksimal 3× kursi), formasi satu
+  kursi berarti harus masuk peringkat teratas unit itu, sedangkan formasi
+  ratusan kursi memberi ruang lolos yang jauh lebih lebar — walau tesnya
+  sama murninya. Bandingkan juga kepastian penempatan (unit/lokasi pasti
+  sejak awal vs baru ditentukan belakangan) dan pecah estimasi penghasilan
+  per komponen beserta asumsinya, bukan satu angka total.
+
+- **Pengingat yang tidak dibalas jangan ditumpuk.** Bila pengingat keputusan
+  atau pilihan yang sama sudah dikirim dan tidak dibalas, jangan mengirim
+  ulang angka dan pilihan yang sama berhari-hari — keheningan bukan
+  persetujuan untuk terus mengingatkan. Koreksi faktual yang mengubah
+  tenggat/syarat tetap dikirim sekali, lalu topiknya dibiarkan sampai
+  pemilik membukanya sendiri.
+
+- **"Ambil skillnya" bukan izin memasang langsung dari sumber luar.**
+  Perintah singkat mengambil satu skill bisa ditafsirkan agen sebagai
+  memasangnya langsung dari repo asalnya, menyimpang dari protokol paket
+  resmi koordinator plus verifikasi hash (mis. SHA-256). Tegaskan urutannya:
+  ambil, pindai, kemas sebagai paket resmi dengan hash tercatat, baru pasang
+  — dan bila pemasangan langsung terlanjur terjadi, laporkan penyimpangannya
+  apa adanya dan tunggu keputusan pemilik antara menerima apa adanya atau
+  memasang ulang lewat jalur resmi, jangan diam-diam menganggapnya sah.
+- **Membukakan aplikasi di ponsel pemilik bukan mengendalikan layarnya.**
+  Agen bisa saja mampu membuka aplikasi terpasang di ponsel yang terhubung,
+  tetapi itu tidak berarti bisa melihat layar, mengetuk/menggeser di dalam
+  aplikasi, atau memainkan permainannya. Sampaikan batas itu apa adanya
+  sebelum menjanjikan otomasi di dalam aplikasi ponsel.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -542,6 +593,88 @@ sesuaikan dengan penggunanya sendiri.
   harga dipasang, dan angka yang tidak tampil di halaman (mis. jumlah
   terjual) jangan dikarang. Foto produk resmi dibersihkan dari lencana
   tepi/banner sebelum dipakai acuan.
+- **Stabilisasi sprite chibi: kunci pusat massa badan atas dan garis
+  dasar, kaki bebas melangkah.** Sprite jalan yang bergoyang antarframe
+  sering bukan karena kakinya, melainkan pusat massa badan atas yang
+  berpindah-pindah. Selaraskan pusat massa badan atas dan garis dasar
+  (baseline) di semua frame, dan biarkan kaki bebas melangkah —
+  mengunci kontak kaki di tengah justru menyebabkan goyangan. Cara ini
+  bisa menstabilkan strip yang sudah ada tanpa generate ulang; ukur
+  ayunan sebelum dan sesudahnya sebagai bukti.
+- **Layout klip vertikal permainan: wajah dan permainan berbagi layar
+  rata.** Pola yang terbukti rapi: facecam menempati separuh atas layar
+  dan permainan separuh bawah, caption kapital tebal dua warna sekitar
+  3,5% tinggi layar tepat di bawah garis batas, maksimal 5 kata per
+  frasa. Untuk klip permainan, pilih momen dengan eskalasi emosi
+  minimal tiga tangga, akhiri dengan cliffhanger khusus seri permainan,
+  buang outro platform dan watermark unggahan ulang, buang atau
+  percepat frame buram, dan latar facecam memakai permainan yang
+  diburamkan.
+- **Kampanye klip berbayar: cek sisa budget dan ukuran watermark
+  sebelum unggah.** Budget kampanye bisa menyusut jauh sejak brief
+  dicatat — periksa sisa budget, ambang minimum, dan brief persisnya
+  sebelum mengeksekusi klip, bukan sesudahnya. Watermark templat resmi
+  yang terlalu kecil membuat klip tidak layak unggah: buat ulang dengan
+  ukuran templat yang benar dan jangan unggah versi pertamanya. Bila
+  pemilik mensyaratkan memeriksa dulu sebelum unggah, syarat itu
+  berlaku sampai ia menyetujui klipnya, termasuk penandaan/tag yang
+  menyertainya.
+- **Sprite pixel dari generate: ukur kebocoran ekstraktornya.** Hasil
+  generate bisa kembali sebagai JPEG walau transparansi diminta,
+  sehingga ekstraksi strip transparan menyisakan kebocoran latar yang
+  terukur (kasus nyata sekitar 10%) walau hasil keying tampak bersih.
+  Laporkan angka kebocoran itu apa adanya, uji pipeline-nya di mesin
+  terpisah, dan buat pilot satu arah dulu untuk dinilai pemilik sebelum
+  membuat arah/pose lain — pilot yang belum dinilai bukan set final.
+- **Katalog aksi dulu sebelum generate set pose karakter.** Susun daftar
+  titik aktivitas/pose yang dibutuhkan, tandai yang sudah selesai, hitung
+  sisa pose dan perkiraan jumlah generate-nya, lalu usulkan satu pilot
+  pertama untuk dinilai pemilik — jangan langsung memproduksi seluruh set.
+  Dari perkakas karakter pihak ketiga, yang layak diadaptasi sering hanya
+  katalog aksinya, format manifest sprite, ekspor uji per aksi, dan pola
+  pipeline satu perintahnya; mesin generate-nya tidak perlu ikut diambil
+  bila jalur generate sendiri sudah terbukti.
+
+- **Trik hitung harus terasa benar-benar lebih cepat.** Metode cepat yang
+  langkahnya sama panjangnya dengan hitung manual bukan trik, walau
+  hasilnya benar. Asal tiap angka kunci dalam metode harus transparan dan
+  bisa diturunkan langkah demi langkah; bila pemilik mengaudit dari mana
+  angka-angka itu datang dan ternyata itu hitung manual yang disamarkan,
+  akui apa adanya dan prioritaskan pola yang memang dekat angka bulat.
+
+- **Overlay harga UGC hanya angka yang benar-benar terlihat.** Bila dari
+  tangkapan/halaman produk hanya harga jual yang terlihat sedangkan harga
+  coret, persen diskon, atau rating tidak tampil, overlay cukup memuat
+  harga yang terlihat itu — angka lain jangan dikarang demi terlihat
+  lengkap. Sertakan paket unggahnya sekalian (draf caption, penandaan
+  produk, setelan pengungkapan AI, dan cek ulang harga sebelum unggah)
+  supaya keputusan unggah pemilik tinggal satu langkah.
+- **Penolakan generate di jalur terjadwal bisa soal syarat jalur, bukan
+  prompt.** Generate yang tertolak (mis. 403) pada jalur terjadwal/latar
+  bisa karena jalur itu mensyaratkan langganan atau akun tertaut tertentu,
+  bukan karena isi prompt-nya. Baca syarat persis di pesan galatnya, coba
+  jalur yang memang memenuhi syarat, dan jangan mengarang penyebab lain
+  atau mengulang prompt yang sama di jalur yang sama.
+
+- **Verifikasi jalur unggah marketplace sebelum menjanjikannya.**
+  Dasbor afiliasi versi web bisa tidak punya menu unggah video sama
+  sekali, jalur pusat penjual adalah jalur penjual bertoko (bisa tidak
+  aktif), dan setelan label AI bisa tidak tersedia di web — sehingga
+  unggah dan penandaan produk harus lewat aplikasi ponsel pemilik.
+  Periksa jalur persisnya (menu unggah, penandaan produk, label AI,
+  batas karakter caption) sebelum berkata bisa mengunggahkan lewat
+  peramban; siapkan paket unggahnya (berkas final, caption dalam batas,
+  produk yang ditag, cek harga) supaya pemilik tinggal mengunggah.
+  Lengkapi juga informasi pembayaran/pajak afiliasi, atau komisi bisa
+  tertahan walau videonya tayang.
+- **Galat 500 berulang saat generate bukan pembatasan wilayah.**
+  Scene yang gagal berkali-kali dengan galat 500 server berbeda dari
+  penolakan 403 soal syarat jalur/wilayah: jangan mengulang generate
+  scene yang sama tanpa henti dan membakar kuota. Berhenti, laporkan
+  buktinya apa adanya, buat versi interim dari bahan yang sudah jadi
+  (mis. klip yang ada ditambah sulih suara dan backsound) untuk dinilai
+  pemilik, dan generate ulang hanya sesudah server pulih atau pemilik
+  mengarahkan.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -556,6 +689,78 @@ sesuaikan dengan penggunanya sendiri.
   diaudit huruf demi huruf sebelum dinyatakan selesai.
 - **Serahkan dua bentuk**: hasil akhir (PDF/EPUB) DAN sumber yang bisa diedit,
   supaya pengguna bisa menyesuaikan sendiri tanpa mengulang dari nol.
+- **Materi bergambar per bab: satu percakapan per seri, pola halaman tetap.**
+  Untuk materi ajar yang dibuat sebagai gambar halaman, pakai satu
+  percakapan per kelas/seri di dalam satu proyek, lanjutkan daftar bab yang
+  sudah ada di percakapan itu, dan ikuti pola bab pertama yang disetujui
+  (mis. sampul + halaman materi, contoh, latihan, rangkuman) lalu gabungkan
+  menjadi satu PDF per bab. Bab proyek/asesmen yang polanya berbeda jangan
+  dipaksakan mengikuti pola bab materi — tunggu arahan pemilik.
+- **Periksa tiap halaman gambar satu per satu sebelum digabung.** Teks di
+  dalam gambar hasil generate bisa terpotong, kualitas satu halaman bisa
+  lebih rendah dari halaman lain, dan contoh hitungan ringkas di sampul
+  bisa keliru — catat cacat mutu yang belum diperbaiki dan sampaikan,
+  jangan mengklaim bersih. Pratinjau berkas di layanan chat bisa
+  dinonaktifkan (mode penguncian) sehingga isi PDF tidak bisa dibuka dari
+  sana; verifikasi bertumpu pada pemeriksaan gambar halamannya. Gambar
+  salah topik yang terlanjur ada di riwayat percakapan harus dipastikan
+  tidak ikut masuk PDF final.
+- **Soal dibuat versi teks dulu, diperiksa, baru dijadikan gambar.**
+  Halaman latihan jangan langsung digenerate: susun soal sebagai teks,
+  periksa satu jawaban benar, data cukup, kunci dihitung sendiri, dan
+  huruf jawaban teracak — baru teks finalnya ditata jadi gambar tanpa
+  diubah isinya. Bila gambarnya menyimpang, gambar halaman latihan itu
+  sendiri dari teks yang sama daripada membakar kuota generate ulang.
+  Pemeriksaan teks-dulu yang sama berlaku untuk angka contoh yang rawan
+  seperti tabel frekuensi dan kuartil.
+- **Soal dan pembahasan dipisah.** Halaman soal tidak boleh memuat
+  kunci; tiap bab berakhir dengan halaman kunci dan pembahasan
+  tersendiri (mis. halaman terakhir PDF yang sama). Halaman yang
+  digambar sendiri harus menyatu secara visual dengan gaya babnya —
+  hierarki judul jelas, kartu membulat, ruang napas cukup, diagram
+  besar dan terbaca, teks tidak mepet tepi atau bertumpuk; halaman
+  revisi yang isinya bagus tetapi tata letaknya buruk belum lolos.
+- **Rakit PDF final sendiri, jangan percaya penggabungan layanan chat.**
+  Penggabungan oleh layanan gambar/chat pernah menghilangkan halaman,
+  memasukkan duplikat, dan menghasilkan PDF terpotong. Minta layanan
+  itu hanya membuat gambar halamannya, unduh satu per satu, lalu rakit
+  PDF final sendiri dan verifikasi jumlah serta urutan halamannya.
+  Mode penguncian/pratinjau di layanan itu juga bisa menahan unduhan
+  berkas — periksa setelan itu sebelum menyimpulkan unduhan rusak.
+- **Audit halaman demi halaman sebelum menyatakan satu set selesai.**
+  Pola cacat yang berulang pada materi bergambar: materi diujikan
+  sebelum diajarkan, halaman hilang, dan soal yang datanya kurang.
+  Audit tiap bab menemukan halaman yang perlu ditambah/digambar ulang
+  atau soal yang perlu dikoreksi tanpa membuat ulang seluruh bab;
+  berkas tujuan diganti di tempat supaya tautannya tetap sama.
+- **Daftar bab dari sumber resmi, bukan karangan.** Bila rencana
+  semester yang ada hanya memuat satu semester, daftar bab semester
+  lain diambil dari buku/sumber resmi yang berlaku — tanpa mengarang
+  bulan atau alokasi jam. Jumlah halaman per bab fleksibel mengikuti
+  bobot materi, bukan dipaksa pola tetap, asal materinya lengkap.
+- **Plafon kuota "hingga N per hari" bukan jatah pasti.** Banner
+  layanan yang menyebut kuota gambar hingga ratusan per hari adalah
+  plafon maksimum; akun tetap bisa mentok jauh di bawahnya sesudah
+  produksi besar beberapa hari. Jangan menjanjikan angka itu sebagai
+  jatah, dan jadwalkan kelanjutan pekerjaan sesudah kuota pulih.
+- **Sampul mencantumkan nama penulis, ejaannya diaudit.** Bila sampul
+  memuat nama penulis, periksa ejaannya huruf demi huruf pada gambar
+  hasil generate — generator gambar sering mengubah ejaan nama.
+- **Folder berbagi publik mewariskan akses ke berkas baru.** Memublikkan
+  folder induk (siapa pun dengan tautan bisa melihat) membuat semua
+  subfolder dan berkas baru di dalamnya otomatis ikut publik. Sadari
+  cakupan itu sebelum memublikkan folder induk demi satu tautan, dan
+  jangan menaruh berkas yang tidak boleh publik di dalamnya sesudahnya.
+
+- **Paket bukti penilaian disiapkan per indikator, unggahnya menunggu
+  persetujuan.** Untuk bukti akreditasi/penilaian, cek ulang tiap berkas,
+  kelompokkan per folder indikator, lalu siapkan arsip ZIP beserta
+  daftar unggah per folder — unggah ke folder tujuan tetap menunggu
+  persetujuan pemilik. Izin folder bisa berubah (dulu tertutup, kini
+  bisa menambah berkas), jadi verifikasi izin aktualnya sebelum
+  menjanjikan unggahan. Tanda tangan yang menyatu samar di gambar
+  stempel dipakai apa adanya atas keputusan pemilik; jangan memisah,
+  menggambar ulang, atau mengarang tanda tangan.
 
 ## 4. Koreksi lembar jawaban (OMR) & data kelas
 
@@ -763,6 +968,30 @@ sesuaikan dengan penggunanya sendiri.
   pemilik sendiri, lalu sesudah ditempel tanam ulang dan verifikasi
   isinya dari dalam paket hasil build, bukan dari berkas sumbernya
   saja.
+- **Push terjadwal yang butuh persetujuan kartu bisa gagal berhari-hari.**
+  Sinkron harian yang menulis ke repo lewat kartu persetujuan bisa gagal
+  berulang bila layanan restart di tengah jalan atau pemilik tidak
+  sempat menyetujui kartunya — berkas lokal tetap yang terbaru, repo
+  tertinggal beberapa hari. Jangan mengklaim tersinkron dari jadwalnya;
+  buktikan dari commit terbaru di repo, dan bila gagal berulang,
+  tawarkan menjalankan ulang pada jam pemilik terjaga dan bisa
+  menyetujui kartunya, bukan mengulang diam-diam di jam yang sama.
+
+- **Kartu persetujuan tulis yang kedaluwarsa berarti belum ter-push.**
+  Perbaikan yang sudah siap lokal tetapi kartu persetujuan tulisnya
+  kedaluwarsa sebelum disetujui belum mengubah repo sama sekali — jangan
+  melaporkannya sebagai ter-push. Jalankan ulang push-nya pada waktu
+  pemilik bisa menyetujui kartu baru, lalu verifikasi dari commit yang
+  benar-benar muncul.
+
+- **Menetapkan jembatan presign yang sama tidak membuatnya siap di semua
+  agen.** Jembatan yang terbukti ujung ke ujung di satu agen (unggah lewat
+  presign, kabari nama/ukuran/hash lewat koneksi, penerima mengambil
+  sendiri tanpa kartu persetujuan) belum tentu bisa jalan di agen lain
+  yang belum punya pintu presign terkonfigurasi (endpoint, kredensial,
+  skill/konektor) di sisinya. Sediakan akses itu lewat jalur aman resmi,
+  bukan tautan atau kredensial lewat pesan, dan buktikan lagi ujung ke
+  ujung di agen tersebut sebelum menganggap jembatannya berlaku umum.
 
 ## 6. Alur kerja multi-model / multi-agen
 
@@ -1076,6 +1305,47 @@ sesuaikan dengan penggunanya sendiri.
   baseline, tersaring untuk agen itu, dalam jumlah terbatas. Riwayat
   yang tampil untuk digulir di antarmuka diambil peramban dan bukan
   berarti model agen membacanya atau memakai kuota.
+- **Rute model gratis: baca kebijakan datanya sebelum memakai.** Layanan
+  perantara model dengan rute gratis bisa menyimpan prompt dan
+  mengizinkan penyedia hulunya memakainya untuk melatih model. Data
+  sensitif (data siswa, data sekolah, data pribadi) jangan dimasukkan ke
+  rute semacam itu; pakai hanya untuk uji cadangan dengan bahan umum,
+  dan kunci API-nya disimpan lewat brankas kredensial resmi, bukan
+  ditempel di chat atau berkas.
+- **Model ringan baru diuji dengan tugas yang sama sebelum ditetapkan.**
+  Model/tier ringan yang baru muncul jangan langsung dijadikan bawaan
+  hanya karena terdaftar: uji dengan rangkaian tugas yang sama persis
+  melawan model ringan lama (termasuk kode yang benar-benar dieksekusi),
+  catat waktu dan perubahan meteran kuota tiap giliran, dan akui batas
+  buktinya — meteran persen bulat yang bisa naik sendiri hanya
+  menunjukkan "tampaknya jauh lebih murah", bukan terbukti gratis.
+  Sesudah ditetapkan sebagai bawaan tugas ringan (baca/ekstrak berkas,
+  cek singkat, edit kecil, hitungan, draf pendek), model lama turun jadi
+  cadangan; kerja umum, multi-berkas besar, dan gambar/layout tidak ikut
+  pindah. Bila hasil tier ringan meragukan, naikkan tier atau pindah
+  model — jangan mengulang-ulang di tier yang sama.
+
+- **Koneksi langsung antar-agen tidak menghapus gerbang penerimaan berkas.**
+  Izin berbagi penuh antar dua agen (stok, jadwal, pengetahuan, berkas)
+  membuka jalur komunikasi dan kirim berkas langsung tanpa perantara,
+  tetapi penerimaan tiap berkas bisa tetap memerlukan kartu terima/tolak
+  yang hanya bisa ditekan pemilik — jangan menjanjikan penerimaan
+  otomatis bila pengaturannya memang tidak ada. Ekstensi pihak ketiga
+  pengklik persetujuan otomatis jangan dipasang tanpa keputusan pemilik:
+  belum tentu menangani kartu berkas koneksi, umumnya butuh tab aplikasi
+  terbuka, dan mode izinkan-semuanya menghapus gerbang yang justru
+  melindungi pemilik. Berkas yang dikirim adalah salinan satu per satu;
+  koneksi itu tidak memberi akses ke folder/mesin agen pengirim.
+
+- **Ruang aset kolaboratif adalah jembatan, bukan tempat master.** Ruang
+  bersama bawaan platform cocok untuk katalog aset, catatan kiriman, dan
+  status tugas yang bisa dilihat/diedit kolaborator, sedangkan berkas
+  master tetap di penyimpanan asal (mis. presign) dan sistem lama tetap
+  berjalan apa adanya. Denah layar penuh seperti aplikasi dengan
+  katalog/kiriman/tugas sebagai panel geser dari dock bawah membuat
+  ruangan terasa hidup tanpa memindahkan master; sesudah membagikan akses
+  edit, periksa akses kolaboratornya dan minta kolaborator membuktikan
+  dari sisinya bahwa katalognya benar-benar terbaca.
 
 ---
 
@@ -1083,4 +1353,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 15 Desember 2026.*
+*Diperbarui: 25 Desember 2026.*
