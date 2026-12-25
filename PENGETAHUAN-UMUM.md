@@ -675,6 +675,68 @@ sesuaikan dengan penggunanya sendiri.
   (mis. klip yang ada ditambah sulih suara dan backsound) untuk dinilai
   pemilik, dan generate ulang hanya sesudah server pulih atau pemilik
   mengarahkan.
+- **Game hibrida: eksplorasi pixel satu map utuh, pertarungan terpisah.**
+  Pola hemat aset yang terbukti jalan: eksplorasi berjalan di satu gambar
+  map utuh per stage (jalur dan tabrakan diatur kode, terowongan/portal
+  memindahkan ke map berikutnya dan ada portal kembali), lalu
+  pertarungan bergiliran (turn-based) tampil dalam gaya visual berbeda.
+  Semua jalur di map wajib ditelusuri ulang dan dibuktikan bisa dilewati,
+  bukan diasumsikan dari gambarnya. Musuh yang muncul di pertarungan
+  mengikuti jenis dan jumlah yang ditemui di map (bisa 2–3 sejenis);
+  karakter jarak dekat melompat mendekati sasaran saat menyerang,
+  sedangkan pemanah/penyihir menyerang dari posisinya. Keadaan tim
+  (darah/energi) tidak tereset diam-diam — hanya pulih lewat naik level,
+  item, atau istirahat — dan simpanan otomatis lokal membuat tombol
+  "lanjutkan" benar-benar melanjutkan.
+- **Gambar referensi disetujui dan dikunci sebelum generate massal.**
+  Untuk set karakter/musuh, buat gambar referensi dulu, minta persetujuan
+  pemilik, lalu jadikan referensi terkunci untuk semua klip turunannya.
+  Tokoh besar/boss dibuat satu per satu mengikuti urutan cerita, bukan
+  massal. Periksa juga ekspektasi genre dan tafsir makhluknya sebelum
+  generate: monster yang terbaca lucu atau spesies yang ditafsirkan
+  berbeda dari maksud pemilik (mis. setengah manusia setengah hewan vs
+  reptil) harus direvisi di tahap referensi, bukan sesudah puluhan klip
+  jadi.
+- **Panen klip generatif menjadi sprite: latar polos, 8 frame, efek
+  terpisah.** Klip berlatar warna polos mencolok (magenta/hijau) yang
+  dipanen menjadi 8 frame sudah cukup untuk animasi pertarungan dan jauh
+  lebih ringan daripada puluhan frame. Nama tokoh nyata jangan ditulis
+  di prompt layanan video — tokoh terkenal bisa diblokir; pakai deskripsi
+  generik plus gambar referensi. Efek jurus dibuat terpisah tanpa
+  karakter supaya bisa dipakai ulang. Audit hasil panen per klip
+  (layak / layak bersyarat / kandidat buat ulang) sebelum dipasang, dan
+  strip sebelum pasang wajib dijadikan atlas dengan lebar maksimum yang
+  aman untuk perangkat (mis. 1408 px, sel disusun grid, palet
+  dioptimalkan) dengan transparansi dan urutan frame terverifikasi.
+- **Anggaran kredit generate dicek sebelum batch, bukan sesudah.**
+  Catat saldo kredit layanan video/gambar sebelum batch aset dimulai,
+  hitung biaya per klip dan waktu resetnya, lalu laporkan saldo sesudah
+  batch dari angka yang benar-benar terbaca — bukan perkiraan. Kandidat
+  buat ulang dari batch pertama dikerjakan sesudah batch berikutnya yang
+  sudah dimulai selesai, atas persetujuan pemilik, supaya urutan kerja
+  dan anggarannya tidak kacau.
+- **APK game: bundel aset terpakai saja, menu jalan offline dulu.**
+  Aplikasi ponsel yang dibundel penuh hanya memuat aset yang benar-benar
+  terpakai (aset tak terpakai dipisahkan, bukan dihapus) sehingga bisa
+  dimainkan offline sejak pertama dipasang, layar penuh landscape
+  imersif. Menu awal harus tampil langsung dari aset bundel; pemeriksaan
+  pembaruan berjalan di latar belakang dan tidak boleh memblokir menu —
+  fase pemeriksaan jaringan yang menggantung bisa membuat loading macet
+  di 0%. Pembaruan cukup mengunduh berkas yang berubah (daftar versi
+  kecil di server) dan menyimpannya lokal, tanpa pasang ulang APK.
+- **Deploy web punya kuota dan jalur bisa putus; siapkan cadangan.**
+  Layanan hosting bisa kehabisan kuota deployment harian dan jalur
+  unggah server (SSH/SCP) bisa diputus server sewaktu-waktu sementara
+  situs lama tetap hidup. Siapkan jalur cadangan statis (mis. subfolder
+  repo publik) untuk versi terbaru, dan selalu verifikasi versi mana
+  yang benar-benar live sebelum melaporkan deploy berhasil.
+- **Versi mesin game lain dibuat terpisah dari versi yang sedang jalan.**
+  Bila mencoba mesin game berbeda, buat sebagai proyek terpisah dan
+  pakai ulang aset yang sudah dimiliki (dipotong menjadi sprite), bukan
+  generate ulang dari nol dan bukan mengubah versi yang sedang dimainkan
+  pemilik. Verifikasi pemasangan mesinnya dari checksum rilis resmi dan
+  uji jalan headless; editor grafis dan templat ekspor platform adalah
+  langkah terpisah yang belum teruji sampai benar-benar dicoba.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -1353,4 +1415,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 25 Desember 2026.*
+*Diperbarui: 26 Desember 2026.*
