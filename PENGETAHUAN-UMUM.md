@@ -207,6 +207,23 @@ sesuaikan dengan penggunanya sendiri.
   tetapi itu tidak berarti bisa melihat layar, mengetuk/menggeser di dalam
   aplikasi, atau memainkan permainannya. Sampaikan batas itu apa adanya
   sebelum menjanjikan otomasi di dalam aplikasi ponsel.
+- **Review visual dulu, ekspor/pasang sesudahnya.** Setiap edit tampilan
+  jangan langsung dijadikan paket terpasang (APK, deploy final): kirim
+  tangkapan layar/hasilnya dulu untuk dinilai pemilik di perangkatnya,
+  dan ekspor hanya sesudah ia bilang lanjut. Aturan yang sama berlaku
+  untuk gambar/konsep baru — kirim dulu, tunggu persetujuan, baru
+  dipasang ke produk yang sedang berjalan.
+- **Tier model tertinggi bisa menghabiskan kuota mingguan dalam satu
+  uji.** Sebelum memakai tier tertinggi satu keluarga model, cek meteran
+  kuotanya dan minta persetujuan yang sadar kuota: satu uji efek saja
+  bisa menguras sisa kuota mingguan keluarga model itu sampai reset
+  berikutnya, walau kuota keluarga model lain masih utuh. Sesuaikan tier
+  dengan berat tugasnya; tier tertinggi bukan bawaan untuk kerja rutin.
+- **Kerja panjang yang tersendat dilaporkan sebelum pemilik menagih.**
+  Pada deploy/build/proses lama yang macet, kabari tahapnya, penyebab
+  tersendatnya, dan pilihan cadangannya lebih dulu — jangan biarkan
+  pengulangan otomatis berjalan diam-diam. Bila ada bug/stuck, jelaskan
+  analisisnya dulu, baru eksekusi perbaikan bila pemilik memintanya.
 
 ## 2. Produksi video dari kode (tanpa video generatif AI)
 
@@ -737,6 +754,34 @@ sesuaikan dengan penggunanya sendiri.
   pemilik. Verifikasi pemasangan mesinnya dari checksum rilis resmi dan
   uji jalan headless; editor grafis dan templat ekspor platform adalah
   langkah terpisah yang belum teruji sampai benar-benar dicoba.
+- **Pertarungan JRPG: giliran balapan ikon, status berikon, rumus damage
+  baku.** Urutan giliran bisa ditampilkan sebagai balapan ikon berbasis
+  kecepatan (ATB) di rel samping arena — ikon saja tanpa label/nama,
+  rel giliran lama dibuang total supaya tidak dobel. Buff/debuff tampil
+  sebagai ikon di atas kepala karakter, dan semua pihak (hero maupun
+  monster) punya animasi tumbang lalu memudar, bukan hilang seketika.
+  Rumus damage yang terbukti seimbang: stat efektif penyerang, mitigasi
+  berbentuk K/(K+DEF), kritikal umum 5% dengan pengali ×1,5. Sediakan
+  tingkat kesulitan dan leveling mulai dari Lv.1 supaya progres terasa.
+- **Jurus pamungkas: casting menyambung ke jurus akhir.** Pola yang
+  terbukti: klip casting dari gambar model/referensi berlatar green
+  screen menyambung langsung ke jurus akhirnya, efek suaranya diambil
+  dari klip itu sendiri, dan timing casting-nya sekali jalan — tahan di
+  puncak, lalu lepas sekali — bukan diulang-ulang. Banner nama jurus
+  muncul bersamaan dengan casting, bukan sesudahnya.
+- **Efek pertarungan dipilih lewat uji banding beberapa jalur.** Buat
+  efek yang sama (petir, heal, panahan, rasa damage, casting) lewat
+  dua–tiga jalur berbeda — kode sendiri dan model generate yang
+  berbeda — lalu bandingkan berdampingan dan pasang pemenangnya per
+  jenis efek; satu jalur bisa menang di kebanyakan efek tetapi kalah di
+  satu jenis (mis. gelombang pedang). Sesudah dipasang, verifikasi
+  angka damage, splash, dan urutan giliran tidak ikut berubah.
+- **HUD pertarungan gaya JRPG klasik.** Kartu hero memuat nama dan level
+  di atas panel, angka HP/MP/EXP berada di dalam bar-nya masing-masing
+  supaya terbaca sekali pandang. Lembar aset HUD kiriman pemilik jangan
+  dianggap sudah terpasang sebelum benar-benar dipasang dan dilaporkan
+  terverifikasi — aset yang diterima dan aset yang tayang adalah dua
+  hal berbeda.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -1415,4 +1460,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 26 Desember 2026.*
+*Diperbarui: 27 Desember 2026.*
