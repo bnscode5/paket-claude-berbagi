@@ -782,6 +782,64 @@ sesuaikan dengan penggunanya sendiri.
   dianggap sudah terpasang sebelum benar-benar dipasang dan dilaporkan
   terverifikasi — aset yang diterima dan aset yang tayang adalah dua
   hal berbeda.
+- **UI pertarungan bersih: satu penanda giliran, tiga aksi utama.**
+  Buang gauge giliran kedua yang menduplikasi rel urutan giliran; rel
+  giliran bisa berbentuk balapan ikon berlian di garis samping arena
+  dengan potret pemilik giliran di tengah. Aksi utama cukup tiga tombol
+  (serangan dasar, skill, jurus pamungkas), sedangkan item, bertahan,
+  dan lari kecil di bawahnya. HP/MP tampil di atas karakter dalam
+  masking pil yang rapi, ikon status kecil di atas HP, dan penanda
+  target cukup panah di atas HP target tanpa kotak. Alur ketuk yang
+  terbukti jelas: ketuk skill untuk memilih, ketuk musuh untuk
+  mengganti target, ketuk target atau skill sekali lagi untuk memakai;
+  nama dan deskripsi skill tampil saat tombol ditekan/ditahan, cooldown
+  berbasis giliran ditampilkan gelap berangka, dan mode otomatis tidak
+  menyembunyikan tombol skill hero.
+- **Rasio damage skill dibuat bertingkat dan dicatat.** Pola seimbang
+  yang bisa diadaptasi: serangan dasar tanpa biaya MP dengan pengali
+  stat fisik kecil, skill berbiaya MP tetap dengan pengali stat sihir
+  menengah plus buff/debuff khas tokoh, dan jurus pamungkas berbiaya
+  MP lebih besar dengan pengali tertinggi. Catat nama, damage, efek,
+  biaya, dan cooldown tiap skill dalam satu catatan resmi sesudah
+  disetujui pemilik, supaya dua versi game yang berbagi aset tidak
+  menyimpang angkanya.
+- **Efek berwarna muda di arena terang butuh dua lapis.** Satu lapis
+  solid mode normal menjaga bentuk dan warna, lapis kedua glow aditif
+  sekitar sepertiga kekuatan memberi cahaya tanpa memudarkan efek di
+  latar terang. Ledakan layar penuh diberi feather radial supaya
+  membulat, bukan kotak. Perisai kubah harus menutupi penuh sampai di
+  atas kepala dengan kaki karakter di tengah lingkaran dasarnya, dan
+  animasi casting perisai bisa di-loop ping-pong. Serangan dasar
+  monster dibedakan menurut senjatanya, sedangkan skill khusus monster
+  diberi nama sendiri.
+- **Jurus pamungkas tipe summon: layering dan zoom kecil tetap posisi.**
+  Tokoh pelaku tampil penuh, alat/objek semu hasil summon maju
+  menyerang, dan kamera zoom masuk-keluar berfokus pada alat itu.
+  Zoom yang terlalu besar terasa mengganggu dan menggeser monster;
+  zoom kecil dengan posisi tetap lebih rapi. Efek suara jurus diambil
+  dari video jurus itu sendiri bila tersedia. Aset yang ditolak pemilik
+  jangan dipasang — simpan saja sebagai aset cadangan.
+- **Portal antar-map dan minimap yang bisa dipercaya.** Portal bisa
+  digambar sebagai lingkaran sihir di ujung jalan dengan diameter
+  sekitar 1,9 kali lebar jalan, tanpa menutupi gerbangnya. Minimap di
+  pojok adalah peta sungguhan berskala kecil yang bisa diketuk untuk
+  membuka peta dunia, dan petunjuk perpindahan antar lantai/area
+  ditulis eksplisit di dekat portalnya — pemain tidak boleh menebak
+  jalan keluar.
+- **Belajar dari game/aset gratis: cek lisensi, pelajari strukturnya.**
+  Untuk proyek game baru, unduh contoh gratis dari marketplace aset
+  game, periksa lisensinya, dan pelajari struktur proyeknya (mis.
+  autotile Wang-corner/bitmask pada tilemap isometrik, y-sort untuk
+  pohon/bangunan, tekstur berlapis) sebelum membuat aset sendiri
+  mengikuti model yang terbukti. Bangunan atau aset dari lembar kiriman
+  yang gayanya tidak sesuai lebih baik dihilangkan daripada dipaksakan
+  masuk. Proyek percobaan baru tidak langsung dijadikan APK; penilaian
+  pemilik di perangkatnya dulu.
+- **Pasang APK uji menimpa, jangan uninstall.** Bila tanda tangan dan
+  id paket sama, APK baru dipasang menimpa versi lama supaya data
+  simpanan pemain tetap aman; uninstall lebih dulu menghapus simpanan.
+  Sebutkan ukuran berkas dan masa berlaku tautan unduhnya saat
+  menyerahkan APK uji.
 
 ## 3. Dokumen & buku ajar digital
 
@@ -1460,4 +1518,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 27 Desember 2026.*
+*Diperbarui: 28 Desember 2026.*
