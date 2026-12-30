@@ -841,6 +841,80 @@ sesuaikan dengan penggunanya sendiri.
   Sebutkan ukuran berkas dan masa berlaku tautan unduhnya saat
   menyerahkan APK uji.
 
+- **Video fan-made: labeli, lalu verifikasi suaranya sesudah tayang.**
+  Unggahan fan-made dari karya berhak cipta diberi keterangan fan-made
+  dan label dihasilkan AI bila memang dibuat/dibantu AI. Deteksi musik
+  berhak cipta bisa membuat suara unggahan pertama tidak tersedia
+  walau videonya tayang publik; unggahan ulang atas perintah pemilik
+  bisa saja menampilkan suara asli tanpa pemberitahuan dibisukan,
+  tetapi itu bukan jaminan untuk unggahan berikutnya. Sesudah tayang,
+  putar dan periksa suara serta labelnya, laporkan kedua unggahan apa
+  adanya bila keduanya tetap ada, dan jangan menghapus salah satu
+  tanpa keputusan pemilik.
+- **Tautan media sosial yang belum terhubung bukan bukti isinya.**
+  Unduhan langsung dari tautan platform yang akunnya belum terhubung
+  bisa gagal berulang kali; kegagalan itu soal koneksi akun, bukan
+  bukti videonya tidak ada. Bila hanya pratinjau/keterangan yang
+  terbaca, laporkan batas itu: keterangan yang tidak menyebut alat
+  atau aset tidak membuktikan alatnya, dan visual yang tampak seperti
+  ilustrasi hasil/bantuan AI yang dianimasikan bukan tileset atau aset
+  siap pakai — jangan menjanjikan aset yang bisa diekstrak darinya.
+- **Blueprint layout dulu, aset kemudian.** Untuk map/ruangan baru,
+  buat blueprint gambar susunannya dulu tanpa generate aset, minta
+  persetujuan layout-nya, baru kerjakan gaya dan asetnya. Urutan ini
+  mencegah aset mahal dibuat untuk susunan yang ternyata ditolak, dan
+  membuat penyusunan lantai/objek berikutnya jauh lebih mudah diikuti.
+- **Repo etalase tanpa source/lisensi bukan izin memakai asetnya.**
+  Repo yang hanya memamerkan hasil akhir tanpa kode sumber dan tanpa
+  lisensi tidak memberi hak menyalin atau mengekstrak asetnya, bahkan
+  untuk uji coba. Yang aman: pelajari idenya, lalu buat aset dan kode
+  orisinal sendiri yang terinspirasi darinya, dan laporkan batas itu
+  terang-terangan sebelum mulai.
+- **Perbarui perkakas pihak ketiga: pindai, persetujuan, cadangan.**
+  Versi baru perkakas sprite/karakter dipindai dulu, dipasang hanya
+  sesudah persetujuan eksplisit pemilik, dan versi lama disimpan
+  sebagai cadangan. Catat fitur barunya dan berkas contoh yang ikut
+  terunduh, supaya jelas mana yang berubah dari versi sebelumnya.
+- **Gerak lukis (painted-motion): nilai lembar pose kuncinya dulu.**
+  Satu generate lembar pose kunci (mis. enam pose tebasan) dinilai
+  dulu konsistensinya — panjang senjata, tangan, dan perisai antarpose
+  adalah cacat yang sering muncul — sebelum dibuatkan lembar fit atau
+  frame finalnya. Cacat di pose kunci akan terbawa ke semua frame.
+- **Prototipe taktik isometrik: kunci sudut kamera terbaik.** Bila satu
+  sudut kamera sudah terbukti paling terbaca, kunci sudut itu dan buang
+  tombol putar yang hanya membingungkan. Jembatan/sungai satu petak
+  wajib diperiksa arah sambungannya, dan kekurangan prototipe (mis.
+  musuh belum menyerang balik, belum ada frame tebasan khusus)
+  dilaporkan apa adanya bersama hasil uji otomatisnya.
+- **Konfirmasi isi paket sebelum ekspor.** Sebelum membuat paket
+  terpasang (APK/build final), sebutkan isi yang akan dimasukkan dan
+  minta konfirmasi pemilik — bukan hanya tangkapan layarnya yang
+  direview, daftar isinya pun disetujui dulu supaya tidak ada aset
+  atau fitur yang ikut terbawa tanpa sepengetahuan pemilik.
+- **Model 3D diperiksa berkasnya sebelum masuk mesin game.** Model hasil
+  layanan generate 3D jangan langsung dipasang: periksa jumlah segitiga,
+  skala (meter), tekstur tertanam atau tidak, ada rig/animasi atau tidak,
+  dan dasar model di Y=0 supaya menapak benar di mesin game. Siapkan
+  pemeriksa berkasnya (mis. GLB) dan uji dulu, baru minta berkasnya dari
+  pemilik.
+- **Render sprite prosedural bisa tanpa kuota generate.** Perkakas yang
+  merender figur 3D/prosedural menjadi sprite 8 arah (idle/jalan/serang)
+  dengan QA otomatis cocok untuk figur kecil tampak atas dan tidak
+  membakar kuota gambar — tetapi bukan pengganti jalur generate untuk
+  hero pertarungan besar yang detail. Pasang terisolasi sesudah pindai
+  statis, jangan jalankan perintah pembaruannya yang mengakses jaringan,
+  dan aset contoh bawaannya yang berhak cipta jangan dipakai.
+- **Ledakan halus butuh permukaan noise kontinu, bukan tumpukan
+  partikel.** Bola api dari partikel puff yang ditumpuk terlihat kasar;
+  kehalusan contoh efek prosedural datang dari permukaan shader noise
+  kontinu (noise, panas api, ramp warna, erosi, rim, gerak jet).
+  Menerjemahkan rumus shader aslinya ke quad 2D ber-shader jauh lebih
+  halus daripada meniru tampilannya dengan partikel. Perpustakaan efek
+  satu mesin (mis. Three.js) tidak bisa ditempel langsung ke mesin lain
+  (mis. Godot) — tekniknya ditulis ulang. Untuk uji di ponsel pemilik,
+  kirim satu berkas mandiri yang membundel efek dan pustakanya; halaman
+  dengan impor modul relatif gagal dibuka dari tautan chat.
+
 ## 3. Dokumen & buku ajar digital
 
 - **EPUB berisi rumus**: jangan pakai MathML bawaan perender — banyak pembaca
@@ -1057,12 +1131,35 @@ sesuaikan dengan penggunanya sendiri.
 - **Verifikasi root DAN aset live.** Konfigurasi hosting lama bisa hanya
   men-deploy berkas indeks sehingga halaman utama 200 tetapi semua aset
   gambar 404 — periksa asetnya juga, bukan root saja.
+- **Domain kustom diverifikasi per lapis, dan nama lama bisa bertabrakan.**
+  Subdomain yang pernah dipakai proyek lama bisa menimbulkan tabrakan
+  verifikasi kepemilikan di layanan hosting — bila begitu, ganti ke nama
+  subdomain baru daripada memaksa nama lama. Sesudahnya periksa lapisnya
+  satu per satu: catatan DNS (CNAME dan TXT verifikasi) terbaca benar di
+  DNS publik belum berarti domainnya live — status verifikasi di layanan
+  hosting dan HTTPS-nya bisa masih menunggu berjam-jam sesudah DNS benar.
+  Selama menunggu, alamat bawaan layanan tetap dipakai dan jangan
+  menyuruh pemilik memuat ulang sendiri; laporkan lapis mana yang sudah
+  beres dan mana yang masih menunggu. Jangan pula menebak akun login
+  satu layanan dari layanan lain: registrar domain, hosting, dan backend
+  bisa memakai akun berbeda-beda — cocokkan dari catatan pemilik, bukan
+  dari kemiripan nama proyeknya.
 - **Layanan gratis untuk uji coba: verifikasi batas nyatanya.** Paket
   gratis VPS/sandbox perlu dicek batas terukurnya (RAM, CPU, disk, jeda
   otomatis saat idle, retensi berkas, syarat kartu) sebelum dipakai;
   alokasi port baru bisa butuh restart server dan proses web dijalankan
   ulang sesudahnya. Pakai untuk uji aset/aplikasi percobaan, bukan aplikasi
   utama.
+- **Slot aplikasi gratis bisa mentok dan tidak bisa dibeli satuan.**
+  Paket gratis hosting bisa hanya memberi satu slot aplikasi yang sudah
+  terisi aplikasi lama, dan slot tambahan tidak dijual satuan — hanya
+  lewat naik paket. Periksa sisa slot sebelum menjanjikan deploy aplikasi
+  baru, jangan menghapus aplikasi lama tanpa keputusan pemilik, dan
+  pertimbangkan menaruh aplikasi baru di server yang sudah ada. Berkas
+  besar di atas batas repo/hosting (mis. 100 MB) juga tidak bisa lewat
+  jalur biasa: pecah menjadi bagian-bagian, unggah, lalu gabung dan
+  verifikasi hash-nya sebelum diekstrak/dideploy — unggahan lengkap
+  belum berarti deploy selesai.
 - **Aplikasi biner tanpa kode sumber tidak bisa diaudit.** Repo yang hanya
   berisi README/gambar dengan APK manual tidak memberi cara memeriksa
   perilaku sesi/cookie-nya — jangan pasang untuk akun kerja; cukup catat
@@ -1518,4 +1615,4 @@ sesuaikan dengan penggunanya sendiri.
 dan tidak memberi akses apa pun — hanya cara kerja. Sesuaikan dengan konteks
 pengguna masing-masing sebelum menerapkan.*
 
-*Diperbarui: 28 Desember 2026.*
+*Diperbarui: 31 Desember 2026.*
